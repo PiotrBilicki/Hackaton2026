@@ -135,11 +135,11 @@ public class GameManager : MonoBehaviour
 
         if (show)
         {
-            target.y = 0f;           // Opuszczamy kurtynê
+            target.y = 0f;           
         }
         else
         {
-            target.y = screenHeight; // Podnosimy kurtynê
+            target.y = screenHeight; 
         }
 
         float elapsed = 0f;
