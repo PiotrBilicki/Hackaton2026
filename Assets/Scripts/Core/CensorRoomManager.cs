@@ -107,12 +107,12 @@ public class CensorRoomManager : MonoBehaviour
 
     private void Update()
     {
-        if (!_isShiftActive) return;
+        if (!playerStatus._isShiftActive) return;
 
-        currentCandleWax -= Time.deltaTime;
-        if (currentCandleWax <= 0f)
+        playerStatus.currentCandleWax -= Time.deltaTime;
+        if (playerStatus.currentCandleWax <= 0f)
         {
-            currentCandleWax = 0f;
+            playerStatus.currentCandleWax = 0f;
             UpdateCandleUI();
             OnCandleBurnedOut();
             return;
@@ -129,11 +129,11 @@ public class CensorRoomManager : MonoBehaviour
             return;
         }
 
-        currentCandleWax = maxCandleWax;
-        currentInk = maxInk;
-        _currentDocIndex = 0;
-        _dailyBribesEarned = 0;
-        _isShiftActive = true;
+        playerStatus.currentCandleWax = playerStatus.maxCandleWax;
+        playerStatus.currentInk = playerStatus.maxInk;
+        playerStatus._currentDocIndex = 0;
+        playerStatus._dailyBribesEarned = 0;
+        playerStatus._isShiftActive = true;
 
         UpdateCandleUI();
         UpdateInkUI();
@@ -144,11 +144,11 @@ public class CensorRoomManager : MonoBehaviour
 
     private void LoadCurrentDocument()
     {
-        var todayDocs = days[_currentDayIndex].documents;
+        var todayDocs = days[playerStatus._currentDayIndex].documents;
 
-        if (_currentDocIndex < todayDocs.Count)
+        if (playerStatus._currentDocIndex < todayDocs.Count)
         {
-            parchmentView.LoadDocument(todayDocs[_currentDocIndex]);
+            parchmentView.LoadDocument(todayDocs[playerStatus._currentDocIndex]);
             UpdateProgressUI();
         }
         else
@@ -159,11 +159,11 @@ public class CensorRoomManager : MonoBehaviour
 
     private bool HandleTokenClick(DocumentToken token)
     {
-        if (!_isShiftActive || token.isRedacted) return false;
+        if (!playerStatus._isShiftActive || token.isRedacted) return false;
 
-        if (currentInk >= token.inkCost)
+        if (playerStatus.currentInk >= token.inkCost)
         {
-            currentInk -= token.inkCost;
+            playerStatus.currentInk -= token.inkCost;
             token.isRedacted = true;
 
             UpdateInkUI();
@@ -177,19 +177,19 @@ public class CensorRoomManager : MonoBehaviour
 
     public void SealAndSendCurrentDocument()
     {
-        if (!_isShiftActive) return;
+        if (!playerStatus._isShiftActive) return;
 
-        var todayDocs = days[_currentDayIndex].documents;
-        if (_currentDocIndex >= todayDocs.Count) return;
+        var todayDocs = days[playerStatus._currentDayIndex].documents;
+        if (playerStatus._currentDocIndex >= todayDocs.Count) return;
 
-        EvaluateDocument(todayDocs[_currentDocIndex]);
+        EvaluateDocument(todayDocs[playerStatus._currentDocIndex]);
         UpdateStatusUI();
         UpdateDucatsUI();
         onDocumentSealed?.Invoke();
 
         if (CheckGameOverConditions()) return;
 
-        _currentDocIndex++;
+        playerStatus._currentDocIndex++;
         LoadCurrentDocument();
     }
 
@@ -200,34 +200,34 @@ public class CensorRoomManager : MonoBehaviour
             if (!token.isEditable) continue;
 
             if (token.tags.HasFlag(WordTag.Ego) && !token.isRedacted)
-                kingMood -= token.egoAngryPenalty;
+                playerStatus.kingMood -= token.egoAngryPenalty;
 
             if (token.tags.HasFlag(WordTag.Info) && token.isRedacted)
-                kingMood -= token.infoMissingPenalty;
+                playerStatus.kingMood -= token.infoMissingPenalty;
 
             if (token.tags.HasFlag(WordTag.Peasant))
-                peasantMood += token.isRedacted ? token.peasantImpact : -token.peasantImpact;
+                playerStatus.peasantMood += token.isRedacted ? token.peasantImpact : -token.peasantImpact;
 
             if (token.isRedacted && token.bribeReward > 0)
             {
-                ducats += token.bribeReward;
-                _dailyBribesEarned += token.bribeReward;
+                playerStatus.ducats += token.bribeReward;
+                playerStatus._dailyBribesEarned += token.bribeReward;
             }
         }
 
-        kingMood = Mathf.Clamp(kingMood, 0, 100);
-        peasantMood = Mathf.Clamp(peasantMood, 0, 100);
+        playerStatus.kingMood = Mathf.Clamp(playerStatus.kingMood, 0, 100);
+        playerStatus.peasantMood = Mathf.Clamp(playerStatus.peasantMood, 0, 100);
     }
 
     private void OnCandleBurnedOut()
     {
         Debug.Log("Świeca zgasła! Reszta dokumentów z dzisiejszego stosu idzie bez cenzury!");
-        var todayDocs = days[_currentDayIndex].documents;
+        var todayDocs = days[playerStatus._currentDayIndex].documents;
 
-        while (_currentDocIndex < todayDocs.Count)
+        while (playerStatus._currentDocIndex < todayDocs.Count)
         {
-            EvaluateDocument(todayDocs[_currentDocIndex]);
-            _currentDocIndex++;
+            EvaluateDocument(todayDocs[playerStatus._currentDocIndex]);
+            playerStatus._currentDocIndex++;
         }
 
         UpdateStatusUI();
@@ -241,7 +241,7 @@ public class CensorRoomManager : MonoBehaviour
 
     private bool CheckGameOverConditions()
     {
-        if (kingMood <= 0)
+        if (playerStatus.kingMood <= 0)
         {
             TriggerGameOver(
                 "WYROK: ZDRADA STANU",
@@ -250,7 +250,7 @@ public class CensorRoomManager : MonoBehaviour
             return true;
         }
 
-        if (peasantMood <= 0)
+        if (playerStatus.peasantMood <= 0)
         {
             TriggerGameOver(
                 "BUNT LUDU: SZTURM NA CYTADELE",
@@ -264,7 +264,7 @@ public class CensorRoomManager : MonoBehaviour
     }
     private void TriggerGameOver(string title, string description, Sprite illustration)
     {
-        _isShiftActive = false;
+        playerStatus._isShiftActive = false;
 
         if (gameOverPanel != null)
         {
@@ -277,7 +277,7 @@ public class CensorRoomManager : MonoBehaviour
                 gameOverDescriptionText.text = description;
 
             if (gameOverStatsText != null)
-                gameOverStatsText.text = $"Przetrwane dni: {_currentDayIndex} / {days.Count}  |  Zgromadzone dukaty: {ducats}";
+                gameOverStatsText.text = $"Przetrwane dni: {playerStatus._currentDayIndex} / {days.Count}  |  Zgromadzone dukaty: {playerStatus.ducats}";
 
             if (gameOverIllustrationImage != null)
             {
@@ -297,14 +297,14 @@ public class CensorRoomManager : MonoBehaviour
 
     private void EndShift()
     {
-        _isShiftActive = false;
+        playerStatus._isShiftActive = false;
 
         // Symboliczna wypłata od Króla za przetrwany dzień
-        ducats += baseDailyWage;
+        playerStatus.ducats += playerStatus.baseDailyWage;
         UpdateDucatsUI();
 
         // Sprawdzenie czy to był ostatni (5.) dzień dema
-        if (_currentDayIndex + 1 >= days.Count)
+        if (playerStatus._currentDayIndex + 1 >= days.Count)
         {
             Debug.Log("Przetrwałeś wszystkie 5 dni! Koniec dema.");
             if (demoVictoryPanel != null) demoVictoryPanel.SetActive(true);
@@ -315,9 +315,9 @@ public class CensorRoomManager : MonoBehaviour
         if (daySummaryText != null)
         {
             daySummaryText.text =
-               $"Dzień {_currentDayIndex + 1} zakończony!\n" +
-                $"Żołd królewski: +{baseDailyWage} dukatów\n" +
-                $"Łapówki z listów: +{_dailyBribesEarned} dukatów";
+               $"Dzień {playerStatus._currentDayIndex + 1} zakończony!\n" +
+                $"Żołd królewski: +{playerStatus.baseDailyWage} dukatów\n" +
+                $"Łapówki z listów: +{playerStatus._dailyBribesEarned} dukatów";
         }
 
         if (shopPanel != null) shopPanel.SetActive(true);
@@ -330,38 +330,38 @@ public class CensorRoomManager : MonoBehaviour
 
     public void BuyInkUpgrade()
     {
-        if (ducats < inkUpgradeCost) return;
+        if (playerStatus.ducats < inkUpgradeCost) return;
 
-        ducats -= inkUpgradeCost;
-        maxInk += inkUpgradeAmount;
+        playerStatus.ducats -= inkUpgradeCost;
+        playerStatus.maxInk += inkUpgradeAmount;
         UpdateDucatsUI();
     }
 
     public void BuyCandleUpgrade()
     {
-        if (ducats < candleUpgradeCost) return;
+        if (playerStatus.ducats < candleUpgradeCost) return;
 
-        ducats -= candleUpgradeCost;
-        maxCandleWax += candleUpgradeSeconds;
+        playerStatus.ducats -= candleUpgradeCost;
+        playerStatus.maxCandleWax += candleUpgradeSeconds;
         UpdateDucatsUI();
     }
 
     public void BuyKingFlattery()
     {
-        if (ducats < kingFlatteryCost || kingMood >= 100) return;
+        if (playerStatus.ducats < kingFlatteryCost || playerStatus.kingMood >= 100) return;
 
-        ducats -= kingFlatteryCost;
-        kingMood = Mathf.Clamp(kingMood + kingFlatteryMoodBoost, 0, 100);
+        playerStatus.ducats -= kingFlatteryCost;
+        playerStatus.kingMood = Mathf.Clamp(playerStatus.kingMood + kingFlatteryMoodBoost, 0, 100);
         UpdateDucatsUI();
         UpdateStatusUI();
     }
 
     public void BuyPeasantTribute()
     {
-        if (ducats < peasantTributeCost || peasantMood >= 100) return;
+        if (playerStatus.ducats < peasantTributeCost || playerStatus.peasantMood >= 100) return;
 
-        ducats -= peasantTributeCost;
-        peasantMood = Mathf.Clamp(peasantMood + peasantTributeMoodBoost, 0, 100);
+        playerStatus.ducats -= peasantTributeCost;
+        playerStatus.peasantMood = Mathf.Clamp(playerStatus.peasantMood + peasantTributeMoodBoost, 0, 100);
         UpdateDucatsUI();
         UpdateStatusUI();
     }
@@ -371,7 +371,8 @@ public class CensorRoomManager : MonoBehaviour
     {
         if (shopPanel != null) shopPanel.SetActive(false);
 
-        _currentDayIndex++;
+        playerStatus._currentDayIndex++;
+        playerStatus.SaveBackup();
         StartShift();
     }
 
@@ -382,21 +383,21 @@ public class CensorRoomManager : MonoBehaviour
     private void UpdateCandleUI()
     {
         if (candleTimerSlider != null)
-            candleTimerSlider.value = Mathf.Clamp01(currentCandleWax / maxCandleWax);
+            candleTimerSlider.value = Mathf.Clamp01(playerStatus.currentCandleWax / playerStatus.maxCandleWax);
     }
 
     private void UpdateInkUI()
     {
         if (inkAmountSlider != null)
-            inkAmountSlider.value = Mathf.Clamp01((float)currentInk / maxInk);
+            inkAmountSlider.value = Mathf.Clamp01((float)playerStatus.currentInk / playerStatus.maxInk);
 
         if (inkAmountText != null)
-            inkAmountText.text = $"{currentInk} / {maxInk}";
+            inkAmountText.text = $"{playerStatus.currentInk} / {playerStatus.maxInk}";
     }
 
     private void UpdateDucatsUI()
     {
-        string formatted = $"Dukaty: {ducats}";
+        string formatted = $"Dukaty: {playerStatus.ducats}";
 
         if (ducatsText != null)
             ducatsText.text = formatted;
@@ -408,18 +409,18 @@ public class CensorRoomManager : MonoBehaviour
     private void UpdateStatusUI()
     {
         if (kingMoodSlider != null)
-            kingMoodSlider.value = kingMood / 100f;
+            kingMoodSlider.value = playerStatus.kingMood / 100f;
 
         if (peasantMoodSlider != null)
-            peasantMoodSlider.value = peasantMood / 100f;
+            peasantMoodSlider.value = playerStatus.peasantMood / 100f;
     }
 
     private void UpdateProgressUI()
     {
         if (dayProgressText != null)
         {
-            int totalDocs = days[_currentDayIndex].documents.Count;
-            dayProgressText.text = $"Dzień {_currentDayIndex + 1}/{days.Count}  |  List {_currentDocIndex + 1}/{totalDocs}";
+            int totalDocs = days[playerStatus._currentDayIndex].documents.Count;
+            dayProgressText.text = $"Dzień {playerStatus._currentDayIndex + 1}/{days.Count}  |  List {playerStatus._currentDocIndex + 1}/{totalDocs}";
         }
     }
 
