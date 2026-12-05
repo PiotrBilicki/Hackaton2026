@@ -694,12 +694,6 @@ MonoBehaviour:
   daySummaryText: {fileID: 615250972}
   demoVictoryPanel: {fileID: 1062538371}
   shopDucatsText: {fileID: 0}
-  maxCandleWax: 500
-  currentCandleWax: 500
-  maxInk: 10
-  currentInk: 10
-  ducats: 0
-  baseDailyWage: 3
   inkUpgradeCost: 5
   inkUpgradeAmount: 1
   candleUpgradeCost: 5
@@ -708,8 +702,6 @@ MonoBehaviour:
   kingFlatteryMoodBoost: 20
   peasantTributeCost: 4
   peasantTributeMoodBoost: 20
-  kingMood: 20
-  peasantMood: 50
   onInkUsed:
     m_PersistentCalls:
       m_Calls: []
@@ -725,6 +717,7 @@ MonoBehaviour:
   onGameOver:
     m_PersistentCalls:
       m_Calls: []
+  playerStatus: {fileID: 11400000, guid: fe1f9b2da60e8b04bb4df3db582ee6b5, type: 2}
 --- !u!1 &253018922
 GameObject:
   m_ObjectHideFlags: 0
