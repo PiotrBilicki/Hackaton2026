@@ -349,6 +349,7 @@ MonoBehaviour:
   twiningImage: {fileID: 26796124}
   onEnterGame: {fileID: 11400000, guid: 06e8b1484fd596448a13b2e8ac7e0b68, type: 2}
   onEnterMenu: {fileID: 11400000, guid: be13c1768fb986649a4b86b0e554c61e, type: 2}
+  onGameClose_Save: {fileID: 11400000, guid: 397bb795063970747b98d652477e41f3, type: 2}
   curtainDuration: 1.4
   onGateOpen:
     m_PersistentCalls:
@@ -365,6 +366,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  playerStatus: {fileID: 11400000, guid: fe1f9b2da60e8b04bb4df3db582ee6b5, type: 2}
 --- !u!4 &658122922
 Transform:
   m_ObjectHideFlags: 0
@@ -1066,7 +1068,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1372249472}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 397bb795063970747b98d652477e41f3, type: 2}
+        m_TargetAssemblyTypeName: VoidBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1372249472
 MonoBehaviour:
   m_ObjectHideFlags: 0

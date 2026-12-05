@@ -13,18 +13,6 @@ public class PlayerStatus : ScriptableObject
     public int ducats = 0;
     public int baseDailyWage = 3; // Symboliczna p³aca od Króla za przetrwany dzieñ
 
-    [Header("Ceny i Wartoœci Ulepszeñ w Sklepie")]
-    public int inkUpgradeCost = 5;
-    public int inkUpgradeAmount = 1;
-
-    public int candleUpgradeCost = 5;
-    public float candleUpgradeSeconds = 15f;
-
-    public int kingFlatteryCost = 4;
-    public int kingFlatteryMoodBoost = 20;
-
-    public int peasantTributeCost = 4;
-    public int peasantTributeMoodBoost = 20;
 
     [Header("Nastroje Œwiata (0 - 100)")]
     [FormerlySerializedAs("kingWrath")]
