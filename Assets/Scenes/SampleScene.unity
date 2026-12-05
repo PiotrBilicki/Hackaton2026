@@ -407,7 +407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b9e6ca95dd1edb4bb6ba1ad00f65a89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParchmentView
-  titleText: {fileID: 176932659}
+  titleText: {fileID: 0}
 --- !u!1 &176932657
 GameObject:
   m_ObjectHideFlags: 0
@@ -668,7 +668,7 @@ MonoBehaviour:
   candleTimerSlider: {fileID: 2145888617}
   inkAmountSlider: {fileID: 300878009}
   inkAmountText: {fileID: 1867725405}
-  ducatsText: {fileID: 906519716}
+  ducatsText: {fileID: 117058643}
   dayProgressText: {fileID: 792535021}
   kingMoodSlider: {fileID: 2018112559}
   peasantMoodSlider: {fileID: 788774316}
@@ -677,52 +677,21 @@ MonoBehaviour:
     documents:
     - {fileID: 11400000, guid: d83faeb17e7f67640b2914786367f9c4, type: 2}
     - {fileID: 11400000, guid: 822740499515e8045b11c669989355ea, type: 2}
+    - {fileID: 11400000, guid: d31ae39e48df0f94cb8a9e0905d0f8a5, type: 2}
   - dayName: Day 2
     documents:
     - {fileID: 11400000, guid: e68c884abe3980c49bc38c6de1c3ad24, type: 2}
     - {fileID: 11400000, guid: 57d737bbeeac38847bc782221e981028, type: 2}
     - {fileID: 11400000, guid: 0a97af088b3d642488e94f310603ddf9, type: 2}
-    - {fileID: 11400000, guid: 14e60d218474f3346a12ab010667e40b, type: 2}
   - dayName: Day 3
     documents:
     - {fileID: 11400000, guid: e5b977faa67d0fb46be6d676446937b2, type: 2}
     - {fileID: 11400000, guid: 0eeeb24faa543ab478e83a23d554e016, type: 2}
     - {fileID: 11400000, guid: 0a4a8b2a6ef1cd14b99ff856323dda17, type: 2}
-    - {fileID: 11400000, guid: a5791d72a5178664a979501d59550792, type: 2}
-    - {fileID: 11400000, guid: 8d935875650d1e9459fd79b0a2cdb598, type: 2}
-    - {fileID: 11400000, guid: b427be8e849e9b84296f95f047e31e1b, type: 2}
-    - {fileID: 11400000, guid: d12d0f131150ccd4e82002fed74e479a, type: 2}
-    - {fileID: 11400000, guid: d5affa653c74c294187bafd820a40787, type: 2}
-    - {fileID: 11400000, guid: 1cb3e61729e306544ba5a82851064fa8, type: 2}
-    - {fileID: 11400000, guid: 5965248133d1376468c808156372450e, type: 2}
-  - dayName: Day 4
-    documents:
-    - {fileID: 11400000, guid: e3e0c3316e6a42a41bf44049b7a5c170, type: 2}
-    - {fileID: 11400000, guid: 99fc3c8926c3ea44ab987b349351407c, type: 2}
-    - {fileID: 11400000, guid: e6d14762df0b9e4488459cfc92a074d7, type: 2}
-    - {fileID: 11400000, guid: 305a7bbf6c4f09c48972fb409894e82f, type: 2}
-    - {fileID: 11400000, guid: 91518fc4844fb034783aad014be7e218, type: 2}
-    - {fileID: 11400000, guid: 113744d438401f147bebda8ab7caa7e3, type: 2}
-    - {fileID: 11400000, guid: afc446069e978694694bf273a8196c1b, type: 2}
-    - {fileID: 11400000, guid: 5737fbaa514c1e745844f01712258d06, type: 2}
-    - {fileID: 11400000, guid: 8d739a47a5caee248afcdf6df9a54f4b, type: 2}
-    - {fileID: 11400000, guid: e695e5b729bcd494eaffedac49672ca2, type: 2}
-  - dayName: Day 5
-    documents:
-    - {fileID: 11400000, guid: a97b052a3f42c024aac2459b5056b482, type: 2}
-    - {fileID: 11400000, guid: 71362c581b0f6274fb361a6905e84cc0, type: 2}
-    - {fileID: 11400000, guid: a9801538bb767a845a477d399118ec98, type: 2}
-    - {fileID: 11400000, guid: 9cf5083cb6aae154ab6b009fd5cacdd5, type: 2}
-    - {fileID: 11400000, guid: 1e0c880a0905d2d4c8b3966789fb16e3, type: 2}
-    - {fileID: 11400000, guid: 7ee1c896b87305947807b0126748e7ea, type: 2}
-    - {fileID: 11400000, guid: 8ec40104096853744b2c1ccb2b4250fa, type: 2}
-    - {fileID: 11400000, guid: 640a8c9751e2274429384c3e16fc8636, type: 2}
-    - {fileID: 11400000, guid: e4412912aa6b69c409b948a478bd7d27, type: 2}
-    - {fileID: 11400000, guid: 34405b2f3901f4240a95be0f553e3168, type: 2}
   shopPanel: {fileID: 787924960}
   daySummaryText: {fileID: 615250972}
   demoVictoryPanel: {fileID: 1062538371}
-  shopDucatsText: {fileID: 0}
+  shopDucatsText: {fileID: 1900362286}
   maxCandleWax: 500
   currentCandleWax: 500
   maxInk: 10
@@ -737,7 +706,7 @@ MonoBehaviour:
   kingFlatteryMoodBoost: 20
   peasantTributeCost: 4
   peasantTributeMoodBoost: 20
-  kingMood: 50
+  kingMood: 20
   peasantMood: 50
   onInkUsed:
     m_PersistentCalls:
