@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] VoidBroadcastSO onEnterGame;
     [SerializeField] VoidBroadcastSO onEnterMenu;
-
+    [SerializeField] VoidBroadcastSO onGameClose_Save;
 
     [SerializeField] private float curtainDuration = 0.5f;
 
@@ -36,10 +37,25 @@ public class GameManager : MonoBehaviour
 
         onEnterGame.eventBroadcast += LoadGame;
         onEnterMenu.eventBroadcast += LoadMenu;
+        onGameClose_Save.eventBroadcast += SaveAClose;
+
+
+        // £adowanie danych
+        float MaxCV = PlayerPrefs.GetFloat("MaxCV", 60f);
+        int MaxIK = PlayerPrefs.GetInt("MaxIK", 3);
+        int Ducats = PlayerPrefs.GetInt("Ducats", 0);
+        int KingM = PlayerPrefs.GetInt("KingM", 50);
+        int PesM = PlayerPrefs.GetInt("PesM", 50);
+        int DayI = PlayerPrefs.GetInt("DayI", 0);
+
+        playerStatus.maxCandleWax = MaxCV;
+        playerStatus.maxInk = MaxIK;
+        playerStatus.ducats = Ducats;
+        playerStatus.kingMood = KingM;
+        playerStatus.peasantMood = PesM;
+        playerStatus._currentDayIndex = DayI;
 
     }
-
-
 
     public enum SceneID
     {
@@ -90,10 +106,8 @@ public class GameManager : MonoBehaviour
         RectTransform parent = twiningImage.parent as RectTransform;
         float screenHeight = parent.rect.height;
 
-        // Pobieramy rzeczywist¹ pozycjê Image
         Vector2 start = twiningImage.anchoredPosition;
 
-        // Okreœlamy wy³¹cznie pozycjê docelow¹
         Vector2 target = start;
 
         if (show)
@@ -133,7 +147,6 @@ public class GameManager : MonoBehaviour
 
     void LoadGame()
     {
-        Debug.Log("1");
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
@@ -145,6 +158,20 @@ public class GameManager : MonoBehaviour
     void LoadNight()
     {
         StartCoroutine(SwitchScene(SceneID.GAME));
+    }
+
+
+    [SerializeField] PlayerStatus playerStatus;
+    void SaveAClose()
+    {
+        Debug.Log("ss");
+        PlayerPrefs.SetFloat("MaxCV", playerStatus.maxCandleWax);
+        PlayerPrefs.SetFloat("MaxIK", playerStatus.maxInk);
+        PlayerPrefs.SetInt("Ducats", playerStatus.ducats);
+        PlayerPrefs.SetInt("KingM", playerStatus.kingMood);
+        PlayerPrefs.SetInt("PesM", playerStatus.peasantMood);
+        PlayerPrefs.SetInt("DayI", playerStatus._currentDayIndex);
+        PlayerPrefs.Save();
     }
 
     void Start()
