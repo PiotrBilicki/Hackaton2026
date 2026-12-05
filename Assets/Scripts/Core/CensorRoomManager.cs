@@ -20,7 +20,14 @@ public class CensorRoomManager : MonoBehaviour
     [SerializeField] private ParchmentView parchmentView;
 
     [Header("Elementy UI Komnaty")]
-    [SerializeField] private Slider candleTimerSlider;
+    [Header("Świeca (Etapy wypalania)")]
+    [SerializeField] private Image candleImage;
+    [SerializeField] private List<CandleStage> candleStages = new List<CandleStage>(); // 6 elementów: 0 = pełna, 5 = wypalona
+    [SerializeField] private float flameFrameRate = 8f; // Klatki na sekundę dla płomienia
+
+    private int _currentCandleStageIndex = -1;
+    private float _flameAnimTimer = 0f;
+    private int _flameFrameIndex = 0;
     [SerializeField] private Slider inkAmountSlider;
     [SerializeField] private TextMeshProUGUI inkAmountText;
     [SerializeField] private TextMeshProUGUI ducatsText;
@@ -34,6 +41,13 @@ public class CensorRoomManager : MonoBehaviour
     [SerializeField] private Image gameOverIllustrationImage;
     [SerializeField] private Sprite kingExecutionSprite;
     [SerializeField] private Sprite peasantRevoltSprite;
+
+    [Serializable]
+    public class CandleStage
+    {
+        public string stageName;
+        public Sprite[] frames; 
+    }
 
     [Header("Paski Nastrojów (0 = Śmierć, 100 = Pełne zadowolenie)")]
     [FormerlySerializedAs("kingWrathSlider")]
@@ -129,6 +143,7 @@ public class CensorRoomManager : MonoBehaviour
             return;
         }
 
+        _currentCandleStageIndex = -1;
         playerStatus.currentCandleWax = playerStatus.maxCandleWax;
         playerStatus.currentInk = playerStatus.maxInk;
         playerStatus._currentDocIndex = 0;
@@ -382,8 +397,46 @@ public class CensorRoomManager : MonoBehaviour
 
     private void UpdateCandleUI()
     {
-        if (candleTimerSlider != null)
-            candleTimerSlider.value = Mathf.Clamp01(playerStatus.currentCandleWax / playerStatus.maxCandleWax);
+        if (candleImage == null || candleStages == null || candleStages.Count == 0) return;
+
+        float normalized = Mathf.Clamp01(playerStatus.currentCandleWax / playerStatus.maxCandleWax);
+        int stageIndex;
+
+        if (normalized <= 0f)
+        {
+            // Ostatni sprite (wypalona świeca) dopiero przy faktycznym zerze
+            stageIndex = candleStages.Count - 1;
+        }
+        else
+        {
+            // Rozkładamy 100% -> 0.01% równomiernie na pierwsze 5 etapów (indeksy 0..4)
+            int activeStages = Mathf.Max(1, candleStages.Count - 1);
+            stageIndex = Mathf.Clamp(Mathf.FloorToInt((1f - normalized) * activeStages), 0, activeStages - 1);
+        }
+
+        // Zmiana etapu wysokości świecy
+        if (stageIndex != _currentCandleStageIndex)
+        {
+            _currentCandleStageIndex = stageIndex;
+            _flameFrameIndex = 0;
+            _flameAnimTimer = 0f;
+        }
+
+        var currentFrames = candleStages[_currentCandleStageIndex].frames;
+        if (currentFrames == null || currentFrames.Length == 0) return;
+
+        // Obsługa animacji płomienia (jeśli etap ma > 1 klatkę)
+        if (currentFrames.Length > 1)
+        {
+            _flameAnimTimer += Time.deltaTime;
+            if (_flameAnimTimer >= 1f / flameFrameRate)
+            {
+                _flameAnimTimer = 0f;
+                _flameFrameIndex = (_flameFrameIndex + 1) % currentFrames.Length;
+            }
+        }
+
+        candleImage.sprite = currentFrames[_flameFrameIndex];
     }
 
     private void UpdateInkUI()

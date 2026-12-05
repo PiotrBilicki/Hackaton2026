@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: PlayerStatus
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
   maxCandleWax: 60
-  currentCandleWax: 58.44196
-  maxInk: 10
-  currentInk: 10
-  ducats: 15
+  currentCandleWax: 58.44105
+  maxInk: 3
+  currentInk: 3
+  ducats: 29
   baseDailyWage: 3
-  kingMood: 50
+  kingMood: 75
   peasantMood: 50
-  _currentDayIndex: 0
+  _currentDayIndex: 1
   _currentDocIndex: 0
   _dailyBribesEarned: 0
   _isShiftActive: 1
   maxCandleWax_Backup: 60
   maxInk_Backup: 3
-  ducats_Backup: 15
-  kingMood_Backup: 50
-  peasantMood_Backup: 50
-  _currentDayIndex_Backup: 0
+  ducats_Backup: 18
+  kingMood_Backup: 30
+  peasantMood_Backup: 90
+  _currentDayIndex_Backup: 1
