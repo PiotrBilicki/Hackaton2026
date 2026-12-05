@@ -6,11 +6,15 @@ public class GameManager : MonoBehaviour
 {
     static GameManager instance;
 
-    [SerializeField] GameObject twiningCanvas;
-    [SerializeField] GameObject twiningImage;
+    [SerializeField] Canvas twiningCanvas;
+    [SerializeField] RectTransform twiningImage;
 
     [SerializeField] VoidBroadcastSO onEnterGame;
     [SerializeField] VoidBroadcastSO onEnterMenu;
+
+
+    [SerializeField] private float curtainDuration = 0.5f;
+
     void Awake()
     {
         if (instance == null)
@@ -20,12 +24,17 @@ public class GameManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+            return;
         }
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(twiningCanvas);
 
+        twiningCanvas.overrideSorting = true;
+        twiningCanvas.sortingOrder = 10000;
+
         onEnterGame.eventBroadcast += LoadGame;
         onEnterMenu.eventBroadcast += LoadMenu;
+
     }
 
 
@@ -37,8 +46,11 @@ public class GameManager : MonoBehaviour
         NIGHT= 2,
     }
 
+
     IEnumerator SwitchScene(SceneID sceneID)
     {
+
+        Debug.Log("2");
         string sceneName = "";
         switch (sceneID)
         {
@@ -54,13 +66,59 @@ public class GameManager : MonoBehaviour
             default:
                 break;
         }
-        Debug.Log(sceneName);
-        //twiningCanvas.SetActive(true);
-        SceneManager.LoadScene(1);
 
+        yield return AnimateCurtain(true);
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+        while (!operation.isDone)
+        {
+            yield return null;
+        }
 
         yield return new WaitForSeconds(1);
-        Debug.Log("sds");
+
+
+        yield return AnimateCurtain(false);
+    }
+
+    private IEnumerator AnimateCurtain(bool show)
+    {
+        RectTransform parent = twiningImage.parent as RectTransform;
+        float screenHeight = parent.rect.height;
+
+        // Pobieramy rzeczywist¹ pozycjê Image
+        Vector2 start = twiningImage.anchoredPosition;
+
+        // Okreœlamy wy³¹cznie pozycjê docelow¹
+        Vector2 target = start;
+
+        if (show)
+        {
+            target.y = 0f;           // Opuszczamy kurtynê
+        }
+        else
+        {
+            target.y = screenHeight; // Podnosimy kurtynê
+        }
+
+        float elapsed = 0f;
+
+        while (elapsed < curtainDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float t = Mathf.Clamp01(elapsed / curtainDuration);
+
+            // SmoothStep
+            t = t * t * (3f - 2f * t);
+
+            twiningImage.anchoredPosition =
+                Vector2.Lerp(start, target, t);
+
+            yield return null;
+        }
+
+        twiningImage.anchoredPosition = target;
     }
 
     void LoadMenu()
@@ -71,6 +129,7 @@ public class GameManager : MonoBehaviour
 
     void LoadGame()
     {
+        Debug.Log("1");
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
@@ -87,6 +146,17 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         
+    }
+
+    void OnDestroy()
+    {
+        onEnterGame.eventBroadcast -= LoadGame;
+        onEnterMenu.eventBroadcast -= LoadMenu;
+
+        if (instance == this)
+        {
+            instance = null;
+        }
     }
 
     // Update is called once per frame
