@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D2_Doc08_ZwiadGraniczny
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[ZWIAD] Ruchy Wojsk Stefana'
+  tokens:
+  - text: "Zwiadowcy donosz\u0105 o koncentracji jazdy wroga"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ' w dolinie rzeki Czarnej'
+    isEditable: 1
+    tags: 2
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 35
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ". Dow\xF3dca wroga nazwa\u0142 Kr\xF3la "
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "starym b\u0142aznem bez rozumu"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 35
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

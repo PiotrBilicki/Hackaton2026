@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D5_Doc05_SzturmGlodujacych
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[ALARM] Szturm na Spichlerz'
+  tokens:
+  - text: "G\u0142oduj\u0105cy t\u0142um wy\u0142ama\u0142 drzwi do kr\xF3lewskiego
+      spichlerza"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ". Rozkazuje si\u0119 otworzy\u0107 ogie\u0144 z kusz do bezbronnych ludzi"
+    isEditable: 1
+    tags: 6
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 35
+    peasantImpact: 35
+    bribeReward: 0
+  - text: ", aby odzyska\u0107 zapasy."
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

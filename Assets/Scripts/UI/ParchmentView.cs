@@ -6,10 +6,12 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class ParchmentView : MonoBehaviour, IPointerClickHandler
 {
+    [Header("Opcjonalny osobny obiekt na tytuł (zostaw puste, by wyświetlać nad tekstem)")]
+    [SerializeField] private TextMeshProUGUI titleText;
+
     private TextMeshProUGUI _textMesh;
     private DocumentData _currentDoc;
 
-    // Prosty callback do głównego kontrolera gry (sprawdza czy starczy atramentu)
     public System.Func<DocumentToken, bool> OnTokenClicked;
 
     private void Awake()
@@ -30,6 +32,16 @@ public class ParchmentView : MonoBehaviour, IPointerClickHandler
 
         StringBuilder sb = new StringBuilder();
 
+        if (titleText != null)
+        {
+            titleText.text = _currentDoc.documentTitle;
+        }
+        else if (!string.IsNullOrEmpty(_currentDoc.documentTitle))
+        {
+            sb.AppendLine($"<size=130%><b>{_currentDoc.documentTitle}</b></size>");
+            sb.AppendLine();
+        }
+
         for (int i = 0; i < _currentDoc.tokens.Count; i++)
         {
             var token = _currentDoc.tokens[i];
@@ -40,18 +52,15 @@ public class ParchmentView : MonoBehaviour, IPointerClickHandler
                 continue;
             }
 
-            // Owijamy klikalne słowo w tag <link="indeks">
             sb.Append($"<link=\"{i}\">");
 
             if (token.isRedacted)
             {
-                // Wizualizacja cenzury (czarny blok / przekreślenie w kolorze atramentu)
                 string blackedOut = new string('█', token.text.Length);
                 sb.Append($"<color=#1A1A1A>{blackedOut}</color>");
             }
             else
             {
-                // Lekkie wyróżnienie interaktywnego słowa (lub zostaw taki sam kolor dla wyższego poziomu trudności)
                 sb.Append($"<color=#5C1916><u>{token.text}</u></color>");
             }
 
@@ -65,9 +74,7 @@ public class ParchmentView : MonoBehaviour, IPointerClickHandler
     {
         if (_currentDoc == null) return;
 
-        // Uwaga: jeśli Canvas jest w trybie Screen Space - Overlay, jako kamerę podajemy null.
-        // Jeśli Screen Space - Camera, podaj eventData.pressEventCamera.
-        int linkIndex = TMP_TextUtilities.FindIntersectingLink(_textMesh, eventData.position, null);
+        int linkIndex = TMP_TextUtilities.FindIntersectingLink(_textMesh, eventData.position, eventData.pressEventCamera);
 
         if (linkIndex != -1)
         {
@@ -76,7 +83,6 @@ public class ParchmentView : MonoBehaviour, IPointerClickHandler
             {
                 DocumentToken clickedToken = _currentDoc.tokens[tokenIndex];
 
-                // Pytamy logikę gry (CensorRoomManager), czy możemy zamazać (np. czy jest atrament)
                 if (OnTokenClicked != null && OnTokenClicked.Invoke(clickedToken))
                 {
                     RenderText();

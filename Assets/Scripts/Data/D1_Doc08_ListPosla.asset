@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D1_Doc08_ListPosla
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: "[DYPLOMACJA] Poselstwo z Po\u0142udnia"
+  tokens:
+  - text: "Ksi\u0105\u017C\u0119 Po\u0142udnia proponuje pakt o nieagresji"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", cho\u0107 gardzi s\u0142abo\u015Bci\u0105 Waszej Wysoko\u015Bci"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 30
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: '. W zamian oczekuje wolnego handlu '
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "\u017Celazem i drewnem"
+    isEditable: 1
+    tags: 2
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 25
+    peasantImpact: 0
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

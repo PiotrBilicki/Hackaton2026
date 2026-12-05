@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D3_Doc05_Dezerterzy
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[RAPORT] Ucieczki z Garnizonu'
+  tokens:
+  - text: "Minionej nocy z mur\xF3w zbieg\u0142o czterdziestu \u017Co\u0142nierzy"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", zabieraj\u0105c ze sob\u0105 konie i zapasy prochu"
+    isEditable: 1
+    tags: 2
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 30
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ". Zostawili list, w kt\xF3rym nazwali Kr\xF3la "
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "szale\u0144cem prowadz\u0105cym kraj do zguby"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 35
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

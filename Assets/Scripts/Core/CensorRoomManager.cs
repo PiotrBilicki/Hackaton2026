@@ -1,8 +1,17 @@
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
-using TMPro;
+
+[Serializable]
+public class DaySchedule
+{
+    public string dayName = "Dzień 1";
+    public List<DocumentData> documents = new List<DocumentData>();
+}
 
 public class CensorRoomManager : MonoBehaviour
 {
@@ -13,37 +22,66 @@ public class CensorRoomManager : MonoBehaviour
     [SerializeField] private Slider candleTimerSlider;
     [SerializeField] private Slider inkAmountSlider;
     [SerializeField] private TextMeshProUGUI inkAmountText;
+    [SerializeField] private TextMeshProUGUI ducatsText;
+    [SerializeField] private TextMeshProUGUI dayProgressText; // np. "Dzień 1/5 | List 3/10"
 
-
-    [Header("Paski Statusów (opcjonalne na start)")]
-    [SerializeField] private Slider kingWrathSlider;
+    [Header("Paski Nastrojów (0 = Śmierć, 100 = Pełne zadowolenie)")]
+    [FormerlySerializedAs("kingWrathSlider")]
+    [SerializeField] private Slider kingMoodSlider;
     [SerializeField] private Slider peasantMoodSlider;
 
-    [Header("Dokumenty na dzisiejszą zmianę")]
-    [SerializeField] private List<DocumentData> dailyDocuments;
+    [Header("Harmonogram 5 Dni (po 10 listów na dzień)")]
+    [SerializeField] private List<DaySchedule> days = new List<DaySchedule>();
 
-    [Header("Zasoby Komnaty")]
-    public float maxCandleWax = 60f; // Czas w sekundach na zmianę
+    [Header("Panele UI (Sklep i Koniec Dema)")]
+    [SerializeField] private GameObject shopPanel;
+    [SerializeField] private TextMeshProUGUI daySummaryText;
+    [SerializeField] private GameObject demoVictoryPanel;
+    [SerializeField] private TextMeshProUGUI shopDucatsText;
+
+    [Header("Zasoby i Ekonomia")]
+    public float maxCandleWax = 60f;
     public float currentCandleWax = 60f;
-    public int maxInk = 3;           // Dopasowane do 3 ikon PEN na scenie
+    public int maxInk = 3;
     public int currentInk = 3;
+    public int ducats = 0;
+    public int baseDailyWage = 3; // Symboliczna płaca od Króla za przetrwany dzień
 
-    [Header("Statusy Świata (0 - 100)")]
-    public int kingWrath = 20;       // >= 100 -> Ścięcie
-    public int kingSuspicion = 0;    // >= 100 -> Zdrada
-    public int peasantMood = 50;     // <= 0   -> Bunt chłopski
+    [Header("Ceny i Wartości Ulepszeń w Sklepie")]
+    public int inkUpgradeCost = 5;
+    public int inkUpgradeAmount = 1;
+
+    public int candleUpgradeCost = 5;
+    public float candleUpgradeSeconds = 15f;
+
+    public int kingFlatteryCost = 4;
+    public int kingFlatteryMoodBoost = 20;
+
+    public int peasantTributeCost = 4;
+    public int peasantTributeMoodBoost = 20;
+
+    [Header("Nastroje Świata (0 - 100)")]
+    [FormerlySerializedAs("kingWrath")]
+    public int kingMood = 50;      // <= 0 -> Ścięcie
+    public int peasantMood = 50;   // <= 0 -> Nabicie na widły
 
     [Header("Zdarzenia dla Grafika / Audio")]
     public UnityEvent onInkUsed;
     public UnityEvent onDocumentSealed;
     public UnityEvent onShiftEnded;
-    public UnityEvent<string> onGameOver; // Przekazuje powód przegranej na ekran końcowy
+    public UnityEvent onDemoCompleted;
+    public UnityEvent<string> onGameOver;
 
+    private int _currentDayIndex = 0;
     private int _currentDocIndex = 0;
+    private int _dailyBribesEarned = 0;
     private bool _isShiftActive = false;
 
     private void Start()
     {
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (demoVictoryPanel != null) demoVictoryPanel.SetActive(false);
+
         parchmentView.OnTokenClicked = HandleTokenClick;
         StartShift();
     }
@@ -56,40 +94,43 @@ public class CensorRoomManager : MonoBehaviour
         if (currentCandleWax <= 0f)
         {
             currentCandleWax = 0f;
-            UpdateRoomUI();
+            UpdateCandleUI();
             OnCandleBurnedOut();
             return;
         }
 
-        UpdateRoomUI();
+        UpdateCandleUI();
     }
 
     public void StartShift()
     {
+        if (days == null || days.Count == 0)
+        {
+            Debug.LogError("Brak skonfigurowanych dni w CensorRoomManager!");
+            return;
+        }
+
         currentCandleWax = maxCandleWax;
         currentInk = maxInk;
         _currentDocIndex = 0;
+        _dailyBribesEarned = 0;
         _isShiftActive = true;
 
-
-        UpdateRoomUI();
+        UpdateCandleUI();
+        UpdateInkUI();
+        UpdateDucatsUI();
         UpdateStatusUI();
         LoadCurrentDocument();
-        UpdateInkUI();
     }
-    private void UpdateInkUI()
-    {
-        if (inkAmountSlider != null)
-            inkAmountSlider.value = Mathf.Clamp01((float)currentInk / maxInk);
 
-        if (inkAmountText != null)
-            inkAmountText.text = $"{currentInk} / {maxInk}";
-    }
     private void LoadCurrentDocument()
     {
-        if (_currentDocIndex < dailyDocuments.Count)
+        var todayDocs = days[_currentDayIndex].documents;
+
+        if (_currentDocIndex < todayDocs.Count)
         {
-            parchmentView.LoadDocument(dailyDocuments[_currentDocIndex]);
+            parchmentView.LoadDocument(todayDocs[_currentDocIndex]);
+            UpdateProgressUI();
         }
         else
         {
@@ -106,7 +147,6 @@ public class CensorRoomManager : MonoBehaviour
             currentInk -= token.inkCost;
             token.isRedacted = true;
 
-            UpdateRoomUI();
             UpdateInkUI();
             onInkUsed?.Invoke();
             return true;
@@ -116,13 +156,16 @@ public class CensorRoomManager : MonoBehaviour
         return false;
     }
 
-    // Podepnij pod przycisk "Przybij Pieczęć"
     public void SealAndSendCurrentDocument()
     {
-        if (!_isShiftActive || _currentDocIndex >= dailyDocuments.Count) return;
+        if (!_isShiftActive) return;
 
-        EvaluateDocument(dailyDocuments[_currentDocIndex]);
+        var todayDocs = days[_currentDayIndex].documents;
+        if (_currentDocIndex >= todayDocs.Count) return;
+
+        EvaluateDocument(todayDocs[_currentDocIndex]);
         UpdateStatusUI();
+        UpdateDucatsUI();
         onDocumentSealed?.Invoke();
 
         if (CheckGameOverConditions()) return;
@@ -137,33 +180,40 @@ public class CensorRoomManager : MonoBehaviour
         {
             if (!token.isEditable) continue;
 
-            // 1. Za mało cenzury: obraza majestatu -> Gniew Króla w górę
             if (token.tags.HasFlag(WordTag.Ego) && !token.isRedacted)
-                kingWrath += token.egoAngryPenalty;
+                kingMood -= token.egoAngryPenalty;
 
-            // 2. Za dużo cenzury: ukrycie kluczowych faktów -> Gniew Króla w górę (błędne decyzje)
             if (token.tags.HasFlag(WordTag.Info) && token.isRedacted)
-                kingWrath += token.infoMissingPenalty;
+                kingMood -= token.infoMissingPenalty;
 
-            // 3. Dylemat moralny: uderza w chłopów albo ich ratuje
             if (token.tags.HasFlag(WordTag.Peasant))
                 peasantMood += token.isRedacted ? token.peasantImpact : -token.peasantImpact;
+
+            if (token.isRedacted && token.bribeReward > 0)
+            {
+                ducats += token.bribeReward;
+                _dailyBribesEarned += token.bribeReward;
+            }
         }
 
-        kingWrath = Mathf.Clamp(kingWrath, 0, 100);
+        kingMood = Mathf.Clamp(kingMood, 0, 100);
         peasantMood = Mathf.Clamp(peasantMood, 0, 100);
     }
 
     private void OnCandleBurnedOut()
     {
-        Debug.Log("Świeca zgasła! Reszta dokumentów idzie bez cenzury!");
-        while (_currentDocIndex < dailyDocuments.Count)
+        Debug.Log("Świeca zgasła! Reszta dokumentów z dzisiejszego stosu idzie bez cenzury!");
+        var todayDocs = days[_currentDayIndex].documents;
+
+        while (_currentDocIndex < todayDocs.Count)
         {
-            EvaluateDocument(dailyDocuments[_currentDocIndex]);
+            EvaluateDocument(todayDocs[_currentDocIndex]);
             _currentDocIndex++;
         }
 
         UpdateStatusUI();
+        UpdateDucatsUI();
+
         if (!CheckGameOverConditions())
         {
             EndShift();
@@ -172,19 +222,14 @@ public class CensorRoomManager : MonoBehaviour
 
     private bool CheckGameOverConditions()
     {
-        if (kingWrath >= 100)
+        if (kingMood <= 0)
         {
-            TriggerGameOver("Król wpadł w szał przez obrazę majestatu. Zostałeś ścięty.");
-            return true;
-        }
-        if (kingSuspicion >= 100)
-        {
-            TriggerGameOver("Król odkrył, że zatajasz kluczowe fakty. Powieszono Cię za zdradę.");
+            TriggerGameOver("Nastrój Króla sięgnął dna. Zostałeś ścięty na dziedzińcu.");
             return true;
         }
         if (peasantMood <= 0)
         {
-            TriggerGameOver("Chłopstwo wznieciło bunt i spaliło zamek wraz ze skryptorium.");
+            TriggerGameOver("Chłopstwo wpadło w szał. Zostałeś nabity na widły!");
             return true;
         }
         return false;
@@ -200,23 +245,131 @@ public class CensorRoomManager : MonoBehaviour
     private void EndShift()
     {
         _isShiftActive = false;
-        Debug.Log("Koniec zmiany! Wszystkie dokumenty wysłane.");
+
+        // Symboliczna wypłata od Króla za przetrwany dzień
+        ducats += baseDailyWage;
+        UpdateDucatsUI();
+
+        // Sprawdzenie czy to był ostatni (5.) dzień dema
+        if (_currentDayIndex + 1 >= days.Count)
+        {
+            Debug.Log("Przetrwałeś wszystkie 5 dni! Koniec dema.");
+            if (demoVictoryPanel != null) demoVictoryPanel.SetActive(true);
+            onDemoCompleted?.Invoke();
+            return;
+        }
+
+        if (daySummaryText != null)
+        {
+            daySummaryText.text =
+                $"Day {_currentDayIndex + 1} completed!\n" +
+                $"Royal Pay: +{baseDailyWage} ducats\n" +
+                $"Bribes from Letters: +{_dailyBribesEarned} ducats\n" +
+                $"Earned: {ducats} ducats";
+        }
+
+        if (shopPanel != null) shopPanel.SetActive(true);
         onShiftEnded?.Invoke();
     }
 
-    private void UpdateRoomUI()
+    // =========================================================
+    // METODY SKLEPU (podepnij pod OnClick przycisków w ShopPanel)
+    // =========================================================
+
+    public void BuyInkUpgrade()
+    {
+        if (ducats < inkUpgradeCost) return;
+
+        ducats -= inkUpgradeCost;
+        maxInk += inkUpgradeAmount;
+        UpdateDucatsUI();
+    }
+
+    public void BuyCandleUpgrade()
+    {
+        if (ducats < candleUpgradeCost) return;
+
+        ducats -= candleUpgradeCost;
+        maxCandleWax += candleUpgradeSeconds;
+        UpdateDucatsUI();
+    }
+
+    public void BuyKingFlattery()
+    {
+        if (ducats < kingFlatteryCost || kingMood >= 100) return;
+
+        ducats -= kingFlatteryCost;
+        kingMood = Mathf.Clamp(kingMood + kingFlatteryMoodBoost, 0, 100);
+        UpdateDucatsUI();
+        UpdateStatusUI();
+    }
+
+    public void BuyPeasantTribute()
+    {
+        if (ducats < peasantTributeCost || peasantMood >= 100) return;
+
+        ducats -= peasantTributeCost;
+        peasantMood = Mathf.Clamp(peasantMood + peasantTributeMoodBoost, 0, 100);
+        UpdateDucatsUI();
+        UpdateStatusUI();
+    }
+
+    // Podepnij pod przycisk "Rozpocznij kolejny dzień" w ShopPanel
+    public void StartNextDay()
+    {
+        if (shopPanel != null) shopPanel.SetActive(false);
+
+        _currentDayIndex++;
+        StartShift();
+    }
+
+    // =========================================================
+    // AKTUALIZACJA UI
+    // =========================================================
+
+    private void UpdateCandleUI()
     {
         if (candleTimerSlider != null)
             candleTimerSlider.value = Mathf.Clamp01(currentCandleWax / maxCandleWax);
+    }
 
+    private void UpdateInkUI()
+    {
         if (inkAmountSlider != null)
             inkAmountSlider.value = Mathf.Clamp01((float)currentInk / maxInk);
+
+        if (inkAmountText != null)
+            inkAmountText.text = $"{currentInk} / {maxInk}";
+    }
+
+    private void UpdateDucatsUI()
+    {
+        string formatted = $"Ducats: {ducats}";
+
+        if (ducatsText != null)
+            ducatsText.text = formatted;
+
+        if (shopDucatsText != null)
+            shopDucatsText.text = formatted;
     }
 
     private void UpdateStatusUI()
     {
-        if (kingWrathSlider != null) kingWrathSlider.value = kingWrath / 100f;
-     
-        if (peasantMoodSlider != null) peasantMoodSlider.value = peasantMood / 100f;
+        if (kingMoodSlider != null)
+            kingMoodSlider.value = kingMood / 100f;
+
+        if (peasantMoodSlider != null)
+            peasantMoodSlider.value = peasantMood / 100f;
     }
+
+    private void UpdateProgressUI()
+    {
+        if (dayProgressText != null)
+        {
+            int totalDocs = days[_currentDayIndex].documents.Count;
+            dayProgressText.text = $"Day {_currentDayIndex + 1}/{days.Count} | Letter {_currentDocIndex + 1}/{totalDocs}";
+        }
+    }
+
+
 }

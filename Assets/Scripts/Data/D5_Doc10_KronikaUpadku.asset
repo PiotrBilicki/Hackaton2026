@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D5_Doc10_KronikaUpadku
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: "[KRONIKA] Os\u0105d Potomnych"
+  tokens:
+  - text: "Tak ko\u0144czy si\u0119 pi\u0105ty dzie\u0144 panowania"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: " najokrutniejszego i najbardziej pr\xF3\u017Cnego w\u0142adcy w dziejach"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 45
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", kt\xF3ry doprowadzi\u0142 "
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "sw\xF3j wierny lud do ostatecznej ruiny"
+    isEditable: 1
+    tags: 4
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: -40
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
