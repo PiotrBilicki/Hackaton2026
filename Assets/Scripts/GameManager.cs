@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -15,6 +16,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private float curtainDuration = 0.5f;
 
+    [SerializeField] UnityEvent onGateOpen;
     void Awake()
     {
         if (instance == null)
@@ -65,8 +67,10 @@ public class GameManager : MonoBehaviour
                 break;
             default:
                 break;
+
         }
 
+        onGateOpen?.Invoke();
         yield return AnimateCurtain(true);
 
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
@@ -76,7 +80,7 @@ public class GameManager : MonoBehaviour
         }
 
         yield return new WaitForSeconds(1);
-
+        onGateOpen?.Invoke();
 
         yield return AnimateCurtain(false);
     }
