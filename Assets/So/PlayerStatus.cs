@@ -52,4 +52,14 @@ public class PlayerStatus : ScriptableObject
         _currentDayIndex = _currentDayIndex_Backup;
     }
 
+    public void Copy(PlayerStatus status)
+    {
+        maxCandleWax = status.maxCandleWax;
+        maxInk = status.maxInk;
+        ducats = status.ducats;
+        kingMood = status.kingMood;
+        peasantMood = status.peasantMood;
+        _currentDayIndex = status._currentDayIndex;
+    }
+
 }

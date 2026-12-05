@@ -350,6 +350,7 @@ MonoBehaviour:
   onEnterGame: {fileID: 11400000, guid: 06e8b1484fd596448a13b2e8ac7e0b68, type: 2}
   onEnterMenu_LB: {fileID: 11400000, guid: be13c1768fb986649a4b86b0e554c61e, type: 2}
   onEnterMenu_SB: {fileID: 11400000, guid: 3b3d83e162794954ca7e703ce61bc125, type: 2}
+  onEnterMenu_RS: {fileID: 11400000, guid: 8aa15b4d1f3868b41806f8130f9ac3d1, type: 2}
   onGameClose_Save: {fileID: 11400000, guid: 397bb795063970747b98d652477e41f3, type: 2}
   curtainDuration: 1.4
   onGateOpen:
@@ -370,6 +371,7 @@ MonoBehaviour:
   pauseCanvas: {fileID: 1604954835}
   currentScene: 0
   playerStatus: {fileID: 11400000, guid: fe1f9b2da60e8b04bb4df3db582ee6b5, type: 2}
+  playerStatusDefautl: {fileID: 11400000, guid: 9594e1dae0a97f6498c99f3834966451, type: 2}
 --- !u!4 &658122922
 Transform:
   m_ObjectHideFlags: 0
@@ -1954,7 +1956,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 7.2
+  orthographic size: 3.15
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2043,8 +2045,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
   m_ComponentVersion: 1
   m_AssetsPPU: 100
-  m_RefResolutionX: 1920
-  m_RefResolutionY: 1080
+  m_RefResolutionX: 320
+  m_RefResolutionY: 180
   m_CropFrame: 0
   m_GridSnapping: 0
   m_FilterMode: 0

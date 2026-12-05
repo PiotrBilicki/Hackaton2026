@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] VoidBroadcastSO onEnterGame;
     [SerializeField] VoidBroadcastSO onEnterMenu_LB;
     [SerializeField] VoidBroadcastSO onEnterMenu_SB;
+    [SerializeField] VoidBroadcastSO onEnterMenu_RS;
     [SerializeField] VoidBroadcastSO onGameClose_Save;
     
 
@@ -47,16 +48,17 @@ public class GameManager : MonoBehaviour
         onEnterGame.eventBroadcast += LoadGame;
         onEnterMenu_LB.eventBroadcast += LoadMenu_LoadBackup;
         onEnterMenu_SB.eventBroadcast += LoadMenu_SaveBackup;
+        onEnterMenu_SB.eventBroadcast += LoadMenu_Reset;
         onGameClose_Save.eventBroadcast += SaveAClose;
 
 
         // £adowanie danych
-        float MaxCV = PlayerPrefs.GetFloat("MaxCV", 60f);
-        int MaxIK = PlayerPrefs.GetInt("MaxIK", 3);
-        int Ducats = PlayerPrefs.GetInt("Ducats", 0);
-        int KingM = PlayerPrefs.GetInt("KingM", 50);
-        int PesM = PlayerPrefs.GetInt("PesM", 50);
-        int DayI = PlayerPrefs.GetInt("DayI", 0);
+        float MaxCV = PlayerPrefs.GetFloat("MaxCV", playerStatusDefautl.maxCandleWax);
+        int MaxIK = PlayerPrefs.GetInt("MaxIK", playerStatusDefautl.maxInk);
+        int Ducats = PlayerPrefs.GetInt("Ducats", playerStatusDefautl.ducats);
+        int KingM = PlayerPrefs.GetInt("KingM", playerStatusDefautl.kingMood);
+        int PesM = PlayerPrefs.GetInt("PesM", playerStatusDefautl.peasantMood);
+        int DayI = PlayerPrefs.GetInt("DayI", playerStatusDefautl._currentDayIndex);
 
         playerStatus.maxCandleWax = MaxCV;
         playerStatus.maxInk = MaxIK;
@@ -174,6 +176,12 @@ public class GameManager : MonoBehaviour
         StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
+    void LoadMenu_Reset()
+    {
+        playerStatus.Copy(playerStatusDefautl);
+        StartCoroutine(SwitchScene(SceneID.MENU));
+    }
+
     void LoadGame()
     {
         StartCoroutine(SwitchScene(SceneID.GAME));
@@ -191,6 +199,7 @@ public class GameManager : MonoBehaviour
 
 
     [SerializeField] PlayerStatus playerStatus;
+    [SerializeField] PlayerStatus playerStatusDefautl;
     void SaveAClose()
     {
         PlayerPrefs.SetFloat("MaxCV", playerStatus.maxCandleWax);
@@ -214,6 +223,7 @@ public class GameManager : MonoBehaviour
         onEnterGame.eventBroadcast -= LoadGame;
         onEnterMenu_LB.eventBroadcast -= LoadMenu_LoadBackup;
         onEnterMenu_SB.eventBroadcast -= LoadMenu_SaveBackup;
+        onEnterMenu_SB.eventBroadcast -= LoadMenu_Reset;
 
         if (instance == this)
         {
