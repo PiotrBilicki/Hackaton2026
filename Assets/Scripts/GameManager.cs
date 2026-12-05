@@ -179,6 +179,7 @@ public class GameManager : MonoBehaviour
     {
         playerStatus._currentDayIndex++;
         playerStatus.SaveBackup();
+        Save();
         StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
@@ -186,6 +187,7 @@ public class GameManager : MonoBehaviour
     {
         playerStatus.Copy(playerStatusDefautl);
         playerStatus.SaveBackup();
+        Save();
         StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
@@ -198,6 +200,7 @@ public class GameManager : MonoBehaviour
     {
         playerStatus.Copy(playerStatusDefautl);
         playerStatus.SaveBackup();
+        Save();
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
@@ -216,13 +219,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] PlayerStatus playerStatusDefautl;
     void SaveAClose()
     {
-        PlayerPrefs.SetFloat("MaxCV", playerStatus.maxCandleWax);
-        PlayerPrefs.SetFloat("MaxIK", playerStatus.maxInk);
-        PlayerPrefs.SetInt("Ducats", playerStatus.ducats);
-        PlayerPrefs.SetInt("KingM", playerStatus.kingMood);
-        PlayerPrefs.SetInt("PesM", playerStatus.peasantMood);
-        PlayerPrefs.SetInt("DayI", playerStatus._currentDayIndex);
-        PlayerPrefs.Save();
+        Save();
+        
 
         Application.Quit();
     }
@@ -286,6 +284,16 @@ public class GameManager : MonoBehaviour
         );
 
         Cursor.visible = true;
+    }
+
+    public void Save() {
+        PlayerPrefs.SetFloat("MaxCV", playerStatus.maxCandleWax);
+        PlayerPrefs.SetFloat("MaxIK", playerStatus.maxInk);
+        PlayerPrefs.SetInt("Ducats", playerStatus.ducats);
+        PlayerPrefs.SetInt("KingM", playerStatus.kingMood);
+        PlayerPrefs.SetInt("PesM", playerStatus.peasantMood);
+        PlayerPrefs.SetInt("DayI", playerStatus._currentDayIndex);
+        PlayerPrefs.Save();
     }
 
     public void ResetCursor()
