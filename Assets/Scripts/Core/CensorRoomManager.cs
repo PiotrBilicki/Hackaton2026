@@ -1,25 +1,43 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+using TMPro;
 
 public class CensorRoomManager : MonoBehaviour
 {
-    [Header("Referencje UI")]
+    [Header("Referencje Pergaminu")]
     [SerializeField] private ParchmentView parchmentView;
+
+    [Header("Elementy UI Komnaty")]
+    [SerializeField] private Slider candleTimerSlider;
+    [SerializeField] private Slider inkAmountSlider;
+    [SerializeField] private TextMeshProUGUI inkAmountText;
+
+
+    [Header("Paski Statusów (opcjonalne na start)")]
+    [SerializeField] private Slider kingWrathSlider;
+    [SerializeField] private Slider peasantMoodSlider;
 
     [Header("Dokumenty na dzisiejszą zmianę")]
     [SerializeField] private List<DocumentData> dailyDocuments;
 
     [Header("Zasoby Komnaty")]
-    public float maxCandleWax = 100f;
-    public float currentCandleWax = 100f;
-    public float waxBurnRate = 2f; // Ile wosku znika na sekundę
-    public int maxInk = 8;
-    public int currentInk = 8;
+    public float maxCandleWax = 60f; // Czas w sekundach na zmianę
+    public float currentCandleWax = 60f;
+    public int maxInk = 3;           // Dopasowane do 3 ikon PEN na scenie
+    public int currentInk = 3;
 
     [Header("Statusy Świata (0 - 100)")]
-    public int kingWrath = 20;      // >= 100 -> Ścięcie
-    public int kingSuspicion = 0;   // >= 100 -> Zdrada
-    public int peasantMood = 50;    // <= 0   -> Bunt chłopski
+    public int kingWrath = 20;       // >= 100 -> Ścięcie
+    public int kingSuspicion = 0;    // >= 100 -> Zdrada
+    public int peasantMood = 50;     // <= 0   -> Bunt chłopski
+
+    [Header("Zdarzenia dla Grafika / Audio")]
+    public UnityEvent onInkUsed;
+    public UnityEvent onDocumentSealed;
+    public UnityEvent onShiftEnded;
+    public UnityEvent<string> onGameOver; // Przekazuje powód przegranej na ekran końcowy
 
     private int _currentDocIndex = 0;
     private bool _isShiftActive = false;
@@ -34,13 +52,16 @@ public class CensorRoomManager : MonoBehaviour
     {
         if (!_isShiftActive) return;
 
-        // Topnienie świecy w czasie rzeczywistym
-        currentCandleWax -= waxBurnRate * Time.deltaTime;
+        currentCandleWax -= Time.deltaTime;
         if (currentCandleWax <= 0f)
         {
             currentCandleWax = 0f;
+            UpdateRoomUI();
             OnCandleBurnedOut();
+            return;
         }
+
+        UpdateRoomUI();
     }
 
     public void StartShift()
@@ -50,9 +71,20 @@ public class CensorRoomManager : MonoBehaviour
         _currentDocIndex = 0;
         _isShiftActive = true;
 
-        LoadCurrentDocument();
-    }
 
+        UpdateRoomUI();
+        UpdateStatusUI();
+        LoadCurrentDocument();
+        UpdateInkUI();
+    }
+    private void UpdateInkUI()
+    {
+        if (inkAmountSlider != null)
+            inkAmountSlider.value = Mathf.Clamp01((float)currentInk / maxInk);
+
+        if (inkAmountText != null)
+            inkAmountText.text = $"{currentInk} / {maxInk}";
+    }
     private void LoadCurrentDocument()
     {
         if (_currentDocIndex < dailyDocuments.Count)
@@ -65,19 +97,18 @@ public class CensorRoomManager : MonoBehaviour
         }
     }
 
-    // Wywoływane po kliknięciu słowa na pergaminie
     private bool HandleTokenClick(DocumentToken token)
     {
-        if (!_isShiftActive) return false;
-
-        // Cofnięcie cenzury (opcjonalne - np. kosztuje dodatkowy atrament albo jest zablokowane)
-        if (token.isRedacted) return false;
+        if (!_isShiftActive || token.isRedacted) return false;
 
         if (currentInk >= token.inkCost)
         {
             currentInk -= token.inkCost;
             token.isRedacted = true;
-            // Tutaj odpal dźwięk skrobania/pióra!
+
+            UpdateRoomUI();
+            UpdateInkUI();
+            onInkUsed?.Invoke();
             return true;
         }
 
@@ -85,13 +116,16 @@ public class CensorRoomManager : MonoBehaviour
         return false;
     }
 
-    // Podepnij tę metodę pod przycisk UI "Przybij Pieczęć / Wyślij"
+    // Podepnij pod przycisk "Przybij Pieczęć"
     public void SealAndSendCurrentDocument()
     {
         if (!_isShiftActive || _currentDocIndex >= dailyDocuments.Count) return;
 
         EvaluateDocument(dailyDocuments[_currentDocIndex]);
-        CheckGameOverConditions();
+        UpdateStatusUI();
+        onDocumentSealed?.Invoke();
+
+        if (CheckGameOverConditions()) return;
 
         _currentDocIndex++;
         LoadCurrentDocument();
@@ -103,46 +137,86 @@ public class CensorRoomManager : MonoBehaviour
         {
             if (!token.isEditable) continue;
 
+            // 1. Za mało cenzury: obraza majestatu -> Gniew Króla w górę
             if (token.tags.HasFlag(WordTag.Ego) && !token.isRedacted)
                 kingWrath += token.egoAngryPenalty;
 
+            // 2. Za dużo cenzury: ukrycie kluczowych faktów -> Gniew Króla w górę (błędne decyzje)
             if (token.tags.HasFlag(WordTag.Info) && token.isRedacted)
-                kingSuspicion += token.infoMissingPenalty;
+                kingWrath += token.infoMissingPenalty;
 
+            // 3. Dylemat moralny: uderza w chłopów albo ich ratuje
             if (token.tags.HasFlag(WordTag.Peasant))
                 peasantMood += token.isRedacted ? token.peasantImpact : -token.peasantImpact;
         }
 
         kingWrath = Mathf.Clamp(kingWrath, 0, 100);
-        kingSuspicion = Mathf.Clamp(kingSuspicion, 0, 100);
         peasantMood = Mathf.Clamp(peasantMood, 0, 100);
-
-        Debug.Log($"Po dokumencie -> Gniew Króla: {kingWrath} | Podejrzenia: {kingSuspicion} | Chłopstwo: {peasantMood}");
     }
 
     private void OnCandleBurnedOut()
     {
-        Debug.Log("Świeca zgasła! Reszta dokumentów idzie bez cenzury lub w ciemności!");
-        // Tutaj możesz np. wymusić natychmiastowe wysłanie reszty stosu bez cenzury
+        Debug.Log("Świeca zgasła! Reszta dokumentów idzie bez cenzury!");
         while (_currentDocIndex < dailyDocuments.Count)
         {
             EvaluateDocument(dailyDocuments[_currentDocIndex]);
             _currentDocIndex++;
         }
-        CheckGameOverConditions();
-        EndShift();
+
+        UpdateStatusUI();
+        if (!CheckGameOverConditions())
+        {
+            EndShift();
+        }
     }
 
-    private void CheckGameOverConditions()
+    private bool CheckGameOverConditions()
     {
-        if (kingWrath >= 100) Debug.LogError("GAME OVER: Ścięty za obrazę majestatu!");
-        if (kingSuspicion >= 100) Debug.LogError("GAME OVER: Powieszony za zdradę i zatajanie faktów!");
-        if (peasantMood <= 0) Debug.LogError("GAME OVER: Chłopi spalili zamek!");
+        if (kingWrath >= 100)
+        {
+            TriggerGameOver("Król wpadł w szał przez obrazę majestatu. Zostałeś ścięty.");
+            return true;
+        }
+        if (kingSuspicion >= 100)
+        {
+            TriggerGameOver("Król odkrył, że zatajasz kluczowe fakty. Powieszono Cię za zdradę.");
+            return true;
+        }
+        if (peasantMood <= 0)
+        {
+            TriggerGameOver("Chłopstwo wznieciło bunt i spaliło zamek wraz ze skryptorium.");
+            return true;
+        }
+        return false;
+    }
+
+    private void TriggerGameOver(string reason)
+    {
+        _isShiftActive = false;
+        Debug.LogError($"GAME OVER: {reason}");
+        onGameOver?.Invoke(reason);
     }
 
     private void EndShift()
     {
         _isShiftActive = false;
-        Debug.Log("Koniec dnia! Czas na podsumowanie i sklepik z ulepszeniami.");
+        Debug.Log("Koniec zmiany! Wszystkie dokumenty wysłane.");
+        onShiftEnded?.Invoke();
+    }
+
+    private void UpdateRoomUI()
+    {
+        if (candleTimerSlider != null)
+            candleTimerSlider.value = Mathf.Clamp01(currentCandleWax / maxCandleWax);
+
+        if (inkAmountSlider != null)
+            inkAmountSlider.value = Mathf.Clamp01((float)currentInk / maxInk);
+    }
+
+    private void UpdateStatusUI()
+    {
+        if (kingWrathSlider != null) kingWrathSlider.value = kingWrath / 100f;
+     
+        if (peasantMoodSlider != null) peasantMoodSlider.value = peasantMood / 100f;
     }
 }
