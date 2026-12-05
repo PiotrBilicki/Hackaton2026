@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
-    [SerializeField] long tickFromStart = 0;
+    [SerializeField] int tickFromStart = 0;
     [SerializeField] IntBroadcastSO onTick;
 
     private IEnumerator TickSystem()

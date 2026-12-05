@@ -1,7 +1,9 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,12 +13,22 @@ public class GameManager : MonoBehaviour
     [SerializeField] RectTransform twiningImage;
 
     [SerializeField] VoidBroadcastSO onEnterGame;
-    [SerializeField] VoidBroadcastSO onEnterMenu;
+    [SerializeField] VoidBroadcastSO onEnterNewGame;
 
+    [SerializeField] VoidBroadcastSO onEnterMenu_LB;
+    [SerializeField] VoidBroadcastSO onEnterMenu_SB;
+    [SerializeField] VoidBroadcastSO onEnterMenu_RS;
+    [SerializeField] VoidBroadcastSO onGameClose_Save;
+    
 
     [SerializeField] private float curtainDuration = 0.5f;
 
     [SerializeField] UnityEvent onGateOpen;
+
+
+    [SerializeField] private GameObject pauseCanvas;
+    bool isPaused = false;
+    [SerializeField] SceneID currentScene = SceneID.MENU;
     void Awake()
     {
         if (instance == null)
@@ -30,16 +42,37 @@ public class GameManager : MonoBehaviour
         }
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(twiningCanvas);
+        DontDestroyOnLoad(pauseCanvas);
 
         twiningCanvas.overrideSorting = true;
         twiningCanvas.sortingOrder = 10000;
 
         onEnterGame.eventBroadcast += LoadGame;
-        onEnterMenu.eventBroadcast += LoadMenu;
+        onEnterNewGame.eventBroadcast += LoadNewGame;
+
+        onEnterMenu_LB.eventBroadcast += LoadMenu_LoadBackup;
+        onEnterMenu_SB.eventBroadcast += LoadMenu_SaveBackup;
+        onEnterMenu_RS.eventBroadcast += LoadMenu_Reset;
+        onGameClose_Save.eventBroadcast += SaveAClose;
+
+
+        // £adowanie danych
+        float MaxCV = PlayerPrefs.GetFloat("MaxCV", playerStatusDefautl.maxCandleWax);
+        int MaxIK = PlayerPrefs.GetInt("MaxIK", playerStatusDefautl.maxInk);
+        int Ducats = PlayerPrefs.GetInt("Ducats", playerStatusDefautl.ducats);
+        int KingM = PlayerPrefs.GetInt("KingM", playerStatusDefautl.kingMood);
+        int PesM = PlayerPrefs.GetInt("PesM", playerStatusDefautl.peasantMood);
+        int DayI = PlayerPrefs.GetInt("DayI", playerStatusDefautl._currentDayIndex);
+
+        playerStatus.maxCandleWax = MaxCV;
+        playerStatus.maxInk = MaxIK;
+        playerStatus.ducats = Ducats;
+        playerStatus.kingMood = KingM;
+        playerStatus.peasantMood = PesM;
+        playerStatus._currentDayIndex = DayI;
+        playerStatus.SaveBackup();
 
     }
-
-
 
     public enum SceneID
     {
@@ -73,6 +106,9 @@ public class GameManager : MonoBehaviour
         onGateOpen?.Invoke();
         yield return AnimateCurtain(true);
 
+        isPaused = false;
+        pauseCanvas.SetActive(isPaused);
+
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
         while (!operation.isDone)
         {
@@ -83,6 +119,8 @@ public class GameManager : MonoBehaviour
         onGateOpen?.Invoke();
 
         yield return AnimateCurtain(false);
+
+        currentScene = sceneID;
     }
 
     private IEnumerator AnimateCurtain(bool show)
@@ -90,10 +128,8 @@ public class GameManager : MonoBehaviour
         RectTransform parent = twiningImage.parent as RectTransform;
         float screenHeight = parent.rect.height;
 
-        // Pobieramy rzeczywist¹ pozycjê Image
         Vector2 start = twiningImage.anchoredPosition;
 
-        // Okreœlamy wy³¹cznie pozycjê docelow¹
         Vector2 target = start;
 
         if (show)
@@ -123,17 +159,44 @@ public class GameManager : MonoBehaviour
         }
 
         twiningImage.anchoredPosition = target;
+
     }
 
     void LoadMenu()
     {
-        StartCoroutine(SwitchScene(SceneID.MENU));
         
+        
+    }
+
+    void LoadMenu_LoadBackup()
+    {
+        playerStatus.LoadBackup();
+        StartCoroutine(SwitchScene(SceneID.MENU));
+    }
+
+    void LoadMenu_SaveBackup()
+    {
+        playerStatus._currentDayIndex++;
+        playerStatus.SaveBackup();
+        StartCoroutine(SwitchScene(SceneID.MENU));
+    }
+
+    void LoadMenu_Reset()
+    {
+        playerStatus.Copy(playerStatusDefautl);
+        playerStatus.SaveBackup();
+        StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
     void LoadGame()
     {
-        Debug.Log("1");
+        StartCoroutine(SwitchScene(SceneID.GAME));
+    }
+
+    void LoadNewGame()
+    {
+        playerStatus.Copy(playerStatusDefautl);
+        playerStatus.SaveBackup();
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
@@ -147,6 +210,22 @@ public class GameManager : MonoBehaviour
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
+
+    [SerializeField] PlayerStatus playerStatus;
+    [SerializeField] PlayerStatus playerStatusDefautl;
+    void SaveAClose()
+    {
+        PlayerPrefs.SetFloat("MaxCV", playerStatus.maxCandleWax);
+        PlayerPrefs.SetFloat("MaxIK", playerStatus.maxInk);
+        PlayerPrefs.SetInt("Ducats", playerStatus.ducats);
+        PlayerPrefs.SetInt("KingM", playerStatus.kingMood);
+        PlayerPrefs.SetInt("PesM", playerStatus.peasantMood);
+        PlayerPrefs.SetInt("DayI", playerStatus._currentDayIndex);
+        PlayerPrefs.Save();
+
+        Application.Quit();
+    }
+
     void Start()
     {
         
@@ -155,7 +234,11 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         onEnterGame.eventBroadcast -= LoadGame;
-        onEnterMenu.eventBroadcast -= LoadMenu;
+        onEnterNewGame.eventBroadcast -= LoadNewGame;
+
+        onEnterMenu_LB.eventBroadcast -= LoadMenu_LoadBackup;
+        onEnterMenu_SB.eventBroadcast -= LoadMenu_SaveBackup;
+        onEnterMenu_RS.eventBroadcast -= LoadMenu_Reset;
 
         if (instance == this)
         {
@@ -163,9 +246,26 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if ((Keyboard.current != null &&  Keyboard.current.escapeKey.wasPressedThisFrame) && canPause())
+        {
+            PauseScreen();
+        }
+    }
+
+
+    void PauseScreen()
+    {
+
+        isPaused = !isPaused;
+        pauseCanvas.SetActive(isPaused);
+    }
+
+    bool canPause()
+    {
+        return true;
+        if (currentScene == SceneID.GAME) return true;
+        return false;
     }
 }

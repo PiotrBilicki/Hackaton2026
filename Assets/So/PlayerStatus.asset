@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d484d9f9fcb21c64ba927fa0709718be, type: 3}
+  m_Name: PlayerStatus
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
+  maxCandleWax: 60
+  currentCandleWax: 71.584145
+  maxInk: 3
+  currentInk: 3
+  ducats: 15
+  baseDailyWage: 3
+  kingMood: 50
+  peasantMood: 50
+  _currentDayIndex: 0
+  _currentDocIndex: 0
+  _dailyBribesEarned: 0
+  _isShiftActive: 0
