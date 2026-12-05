@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] RectTransform twiningImage;
 
     [SerializeField] VoidBroadcastSO onEnterGame;
+    [SerializeField] VoidBroadcastSO onEnterNewGame;
+
     [SerializeField] VoidBroadcastSO onEnterMenu_LB;
     [SerializeField] VoidBroadcastSO onEnterMenu_SB;
     [SerializeField] VoidBroadcastSO onEnterMenu_RS;
@@ -46,6 +48,8 @@ public class GameManager : MonoBehaviour
         twiningCanvas.sortingOrder = 10000;
 
         onEnterGame.eventBroadcast += LoadGame;
+        onEnterNewGame.eventBroadcast += LoadNewGame;
+
         onEnterMenu_LB.eventBroadcast += LoadMenu_LoadBackup;
         onEnterMenu_SB.eventBroadcast += LoadMenu_SaveBackup;
         onEnterMenu_RS.eventBroadcast += LoadMenu_Reset;
@@ -172,18 +176,27 @@ public class GameManager : MonoBehaviour
 
     void LoadMenu_SaveBackup()
     {
-        playerStatus.LoadBackup();
+        playerStatus._currentDayIndex++;
+        playerStatus.SaveBackup();
         StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
     void LoadMenu_Reset()
     {
         playerStatus.Copy(playerStatusDefautl);
+        playerStatus.SaveBackup();
         StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
     void LoadGame()
     {
+        StartCoroutine(SwitchScene(SceneID.GAME));
+    }
+
+    void LoadNewGame()
+    {
+        playerStatus.Copy(playerStatusDefautl);
+        playerStatus.SaveBackup();
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
@@ -221,6 +234,8 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         onEnterGame.eventBroadcast -= LoadGame;
+        onEnterNewGame.eventBroadcast -= LoadNewGame;
+
         onEnterMenu_LB.eventBroadcast -= LoadMenu_LoadBackup;
         onEnterMenu_SB.eventBroadcast -= LoadMenu_SaveBackup;
         onEnterMenu_RS.eventBroadcast -= LoadMenu_Reset;

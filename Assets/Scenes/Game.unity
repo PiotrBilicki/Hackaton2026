@@ -4807,7 +4807,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11400000, guid: 3b3d83e162794954ca7e703ce61bc125, type: 2}
+      - m_Target: {fileID: 11400000, guid: be13c1768fb986649a4b86b0e554c61e, type: 2}
         m_TargetAssemblyTypeName: VoidBroadcastSO, Assembly-CSharp
         m_MethodName: broadcastEvent
         m_Mode: 1

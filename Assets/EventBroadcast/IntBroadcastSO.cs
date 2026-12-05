@@ -4,9 +4,9 @@ using UnityEngine.Events;
 [CreateAssetMenu(fileName = "IntBroadcastSO", menuName = "Scriptable Objects/IntBroadcastSO")]
 public class IntBroadcastSO : ScriptableObject
 {
-    public UnityAction<long> eventBroadcast;
+    public UnityAction<int> eventBroadcast;
 
-    public void broadcastEvent(long value)
+    public void broadcastEvent(int value)
     {
         eventBroadcast?.Invoke(value);
     }

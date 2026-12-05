@@ -30,7 +30,7 @@ public class TimeSlider : MonoBehaviour
         }
     }
 
-    void updateTime(long value)
+    void updateTime(int value)
     {
         long duration = timeOfLife - tickStart;
         float percent = 1f;
