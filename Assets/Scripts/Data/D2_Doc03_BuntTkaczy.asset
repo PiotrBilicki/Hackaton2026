@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D2_Doc03_BuntTkaczy
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[RAPORT] Dzielnica Tkaczy'
+  tokens:
+  - text: Czeladnicy tkaccy porzucili warsztaty i wyszli na ulice
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", wznosz\u0105c okrzyki przeciwko tyranii tronu"
+    isEditable: 1
+    tags: 5
+    inkCost: 1
+    egoAngryPenalty: 30
+    infoMissingPenalty: 0
+    peasantImpact: -20
+    bribeReward: 0
+  - text: ". Stra\u017C miejska czeka na rozkazy."
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

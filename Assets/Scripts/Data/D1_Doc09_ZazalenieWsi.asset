@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D1_Doc09_ZazalenieWsi
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[SKARGA] Zniszczone Pola'
+  tokens:
+  - text: "Ch\u0142opi z Doliny skar\u017C\u0105 si\u0119 na kr\xF3lewskie polowania"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", podczas kt\xF3rych stratowano ich ca\u0142e zasiewy"
+    isEditable: 1
+    tags: 5
+    inkCost: 1
+    egoAngryPenalty: 20
+    infoMissingPenalty: 0
+    peasantImpact: -20
+    bribeReward: 0
+  - text: ". Prosz\u0105 o odszkodowanie."
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

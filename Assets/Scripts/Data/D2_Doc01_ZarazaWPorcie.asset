@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D2_Doc01_ZarazaWPorcie
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[ALARM] Choroba w Porcie'
+  tokens:
+  - text: "W dzielnicy portowej wybuch\u0142a gro\u017Ana gor\u0105czka"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", za kt\xF3r\u0105 lud obwinia pych\u0119 Kr\xF3la"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 30
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ". Medyk zaleca odizolowa\u0107 chorych "
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "i odci\u0105\u0107 dzielnic\u0119 od studni"
+    isEditable: 1
+    tags: 6
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 25
+    peasantImpact: 25
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

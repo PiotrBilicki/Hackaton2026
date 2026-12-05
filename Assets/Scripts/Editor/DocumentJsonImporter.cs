@@ -46,11 +46,11 @@ public class DocumentJsonImporter : EditorWindow
         {
             string assetPath = $"{folderPath}/{docDto.fileName}.asset";
             DocumentData asset = AssetDatabase.LoadAssetAtPath<DocumentData>(assetPath);
+            bool isNew = asset == null;
 
-            if (asset == null)
+            if (isNew)
             {
                 asset = ScriptableObject.CreateInstance<DocumentData>();
-                AssetDatabase.CreateAsset(asset, assetPath);
             }
 
             asset.documentTitle = docDto.documentTitle;
@@ -60,6 +60,7 @@ public class DocumentJsonImporter : EditorWindow
             {
                 asset.tokens.Add(new DocumentToken
                 {
+                    bribeReward = t.bribeReward,
                     text = t.text,
                     isEditable = t.isEditable,
                     tags = ParseTags(t.tags),
@@ -70,7 +71,15 @@ public class DocumentJsonImporter : EditorWindow
                 });
             }
 
-            EditorUtility.SetDirty(asset);
+            if (isNew)
+            {
+                AssetDatabase.CreateAsset(asset, assetPath);
+            }
+            else
+            {
+                EditorUtility.SetDirty(asset);
+                AssetDatabase.SaveAssetIfDirty(asset);
+            }
         }
 
         AssetDatabase.SaveAssets();
@@ -91,7 +100,12 @@ public class DocumentJsonImporter : EditorWindow
         return result;
     }
 
-    [Serializable] private class DocumentBatchDto { public List<DocumentDto> documents; }
+    [Serializable]
+    private class DocumentBatchDto
+    {
+        public List<DocumentDto> documents;
+    }
+
     [Serializable]
     private class DocumentDto
     {
@@ -99,15 +113,17 @@ public class DocumentJsonImporter : EditorWindow
         public string documentTitle;
         public List<TokenDto> tokens;
     }
+
     [Serializable]
     private class TokenDto
     {
         public string text;
         public bool isEditable;
         public List<string> tags;
+        public int bribeReward = 0;
         public int inkCost = 1;
-        public int egoAngryPenalty = 25;
-        public int infoMissingPenalty = 25;
-        public int peasantImpact = 15;
+        public int egoAngryPenalty = 0;
+        public int infoMissingPenalty = 0;
+        public int peasantImpact = 0;
     }
 }

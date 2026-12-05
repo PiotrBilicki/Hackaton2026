@@ -6,9 +6,9 @@ using UnityEngine;
 public enum WordTag
 {
     None = 0,
-    Ego = 1 << 0,      // Zostawienie = rośnie Gniew Króla
-    Info = 1 << 1,     // Zamazanie = rosną Podejrzenia (brak danych)
-    Peasant = 1 << 2   // Wpływ na nastroje chłopstwa
+    Ego = 1 << 0,      // Zostawienie = spada nastrój Króla
+    Info = 1 << 1,     // Zamazanie = spada nastrój Króla (błędne decyzje)
+    Peasant = 1 << 2   // Zamazanie = rośnie nastrój Chłopów, zostawienie = spada
 }
 
 [Serializable]
@@ -21,9 +21,12 @@ public class DocumentToken
 
     [Header("Konsekwencje i koszty")]
     public int inkCost = 1;
-    public int egoAngryPenalty = 25;
-    public int infoMissingPenalty = 25;
-    public int peasantImpact = 15;
+    public int egoAngryPenalty = 0;
+    public int infoMissingPenalty = 0;
+    public int peasantImpact = 0;
+
+    [Header("Łapówka (dukaty za zamazanie tego słowa)")]
+    public int bribeReward = 0;
 
     [NonSerialized] public bool isRedacted;
 }

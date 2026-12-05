@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D4_Doc09_WiadomoscOdRuchuOporu
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: "[LIST] Odezwa Spiskowc\xF3w"
+  tokens:
+  - text: "Mieszka\u0144cy stolicy wzywaj\u0105 do obrony mur\xF3w przed naje\u017Ad\u017Ac\u0105"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", mimo \u017Ce gardz\u0105 tch\xF3rzliwym Kr\xF3lem"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 40
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ". \u017B\u0105daj\u0105 w zamian "
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "zniesienia niewolniczych podatk\xF3w"
+    isEditable: 1
+    tags: 4
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: -25
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

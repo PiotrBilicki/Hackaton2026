@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D5_Doc02_OstatnieZiarno
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[DEKRET] Racje dla Dworu'
+  tokens:
+  - text: "W obliczu obl\u0119\u017Cenia rozkazuje si\u0119 odebra\u0107 ludno\u015Bci "
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "ostatnie okruchy chleba dla kr\xF3lewskiej \u015Bwity"
+    isEditable: 1
+    tags: 4
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 35
+    bribeReward: 0
+  - text: . Kto ukryje jedzenie, zginie.
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

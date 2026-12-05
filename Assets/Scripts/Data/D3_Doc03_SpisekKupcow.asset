@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D3_Doc03_SpisekKupcow
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: "[DONOS] Spekulacja Zbo\u017Cem"
+  tokens:
+  - text: "Gildia kupiecka celowo wstrzymuje sprzeda\u017C m\u0105ki"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", aby sztucznie zawy\u017Cy\u0107 ceny chleba podczas g\u0142odu"
+    isEditable: 1
+    tags: 6
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 25
+    peasantImpact: -25
+    bribeReward: 5
+  - text: ". W magazynach zalegaj\u0105 tysi\u0105ce work\xF3w."
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

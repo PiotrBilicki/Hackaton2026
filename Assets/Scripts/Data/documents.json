@@ -1,67 +1,502 @@
 {
   "documents": [
     {
-      "fileName": "Doc_01_RaportZFrontu",
-      "documentTitle": "Depesza z Twierdzy Północnej",
+      "fileName": "D1_Doc01_RaportZFrontu",
+      "documentTitle": "[RAPORT] Twierdza Północna",
       "tokens": [
         { "text": "Wasza Wysokość, nasz ", "isEditable": false },
-        { "text": "tchórzliwy i ślepy", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
-        { "text": " dowódca poddał ", "isEditable": false },
-        { "text": "Twierdzę Północną", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 40 },
-        { "text": ". Wróg posiada ", "isEditable": false },
-        { "text": "trzy katapulty", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
-        { "text": " i kpi z ", "isEditable": false },
-        { "text": "Twojej żałosnej taktyki", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": "tchórzliwy i ślepy", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 25 },
+        { "text": " dowódca poddał zamek. Wróg szykuje szturm ", "isEditable": false },
+        { "text": "od strony północnych bagien", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
         { "text": ".", "isEditable": false }
       ]
     },
     {
-      "fileName": "Doc_02_PodatekZbozowy",
-      "documentTitle": "Dekret o Rekwizycji Ziarna",
+      "fileName": "D1_Doc02_PodatekZbozowy",
+      "documentTitle": "[DEKRET] Rekwizycja Ziarna",
       "tokens": [
         { "text": "Rozkaz poborowy: z wioski Dębowo zarekwirować ", "isEditable": false },
-        { "text": "WSZYSTKIE", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 25 },
-        { "text": " zapasy ziarna na rzecz gwardii, pozostawiając chłopów ", "isEditable": false },
-        { "text": "BEZ", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 25 },
-        { "text": " środków na zimę.", "isEditable": false }
-      ]
-    },
-    {
-      "fileName": "Doc_03_ZarazaWPorterze",
-      "documentTitle": "List od Medyka Miejskiego",
-      "tokens": [
-        { "text": "W dzielnicy portowej wybuchła ", "isEditable": false },
-        { "text": "czarna ospa", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 30, "peasantImpact": -25 },
-        { "text": ". Lud szepcze, że to kara za ", "isEditable": false },
-        { "text": "obżarstwo i pychę Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 40 },
-        { "text": ". Należy natychmiast ", "isEditable": false },
-        { "text": "zamknąć bramy miasta", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 35 },
+        { "text": "wszystkie", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 20 },
+        { "text": " zapasy ziarna na rzecz gwardii", "isEditable": false },
+        { "text": ", w tym ziarno siewne na wiosnę", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 20 },
         { "text": ".", "isEditable": false }
       ]
     },
     {
-      "fileName": "Doc_04_PulapkaRodzinna",
-      "documentTitle": "Tajny Donos Inkwizycji",
+      "fileName": "D1_Doc03_KontrolaMlyna",
+      "documentTitle": "[DONOS] Młynarz z Podgrodzia",
       "tokens": [
-        { "text": "Buntownicy ukryli broń w ", "isEditable": false },
-        { "text": "dzielnicy Twojej bękarciej rodziny", "isEditable": true, "tags": ["Ego", "Info"], "inkCost": 2, "egoAngryPenalty": 35, "infoMissingPenalty": 35 },
-        { "text": " i planują atak ", "isEditable": false },
-        { "text": "o północy", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
-        { "text": ". Straż miejska jest ", "isEditable": false },
-        { "text": "przekupiona i bezużyteczna", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 25 },
+        { "text": "Kontrola wykazała braki w spichlerzu", "isEditable": false },
+        { "text": ", gdyż młynarz Mateusz kradnie królewską mąkę", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 20, "bribeReward": 3 },
+        { "text": ". Zaleca się wysłać strażników ", "isEditable": false },
+        { "text": "jeszcze przed zmrokiem", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 20 },
         { "text": ".", "isEditable": false }
       ]
     },
     {
-      "fileName": "Doc_05_Ultimatum",
-      "documentTitle": "Poselstwo Króla Stefana",
+      "fileName": "D1_Doc04_PetycjaPiekarzy",
+      "documentTitle": "[PETYCJA] Cech Piekarzy",
       "tokens": [
-        { "text": "Król Stefan żąda ", "isEditable": false },
-        { "text": "500 skrzyń złota", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 40 },
-        { "text": " do jutrzejszego świtu, inaczej spali ", "isEditable": false },
-        { "text": "wszystkie wsie pod murami", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -30 },
+        { "text": "Piekarze błagają o obniżenie podatku od mąki", "isEditable": false },
+        { "text": ", gdyż chciwość dworu wpędza lud w nędzę", "isEditable": true, "tags": ["Ego", "Peasant"], "inkCost": 1, "egoAngryPenalty": 25, "peasantImpact": -15 },
+        { "text": ". W przeciwnym razie zabraknie chleba.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D1_Doc05_WiesciZeStolicy",
+      "documentTitle": "[KRONIKA] Królewska Uczta",
+      "tokens": [
+        { "text": "Wczorajszy turniej rycerski zakończył się biesiadą", "isEditable": false },
+        { "text": ", na której Król upił się jak świnia", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ". Lud podziwiał pokazy walk ", "isEditable": false },
+        { "text": "mimo głodu panującego w mieście", "isEditable": true, "tags": ["Ego", "Peasant"], "inkCost": 1, "egoAngryPenalty": 20, "peasantImpact": -15 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D1_Doc06_PrzemytSoli",
+      "documentTitle": "[RAPORT] Trakt Kupiecki",
+      "tokens": [
+        { "text": "Straż na rogatkach zatrzymała wozy z solą", "isEditable": false },
+        { "text": " należące do kupca Henryka, który nie zapłacił cła", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 20, "bribeReward": 3 },
+        { "text": ". Towar zabezpieczono w koszarach.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D1_Doc07_PoborDoWojska",
+      "documentTitle": "[ROZKAZ] Zaciąg do Piechoty",
+      "tokens": [
+        { "text": "Nakazuje się wcielić do armii ", "isEditable": false },
+        { "text": "wszystkich młodych mężczyzn z okolicznych wsi", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 20, "peasantImpact": 25 },
+        { "text": ". Zbiórka odbędzie się na błoniach.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D1_Doc08_ListPosla",
+      "documentTitle": "[DYPLOMACJA] Poselstwo z Południa",
+      "tokens": [
+        { "text": "Książę Południa proponuje pakt o nieagresji", "isEditable": false },
+        { "text": ", choć gardzi słabością Waszej Wysokości", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ". W zamian oczekuje wolnego handlu ", "isEditable": false },
+        { "text": "żelazem i drewnem", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 25 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D1_Doc09_ZazalenieWsi",
+      "documentTitle": "[SKARGA] Zniszczone Pola",
+      "tokens": [
+        { "text": "Chłopi z Doliny skarżą się na królewskie polowania", "isEditable": false },
+        { "text": ", podczas których stratowano ich całe zasiewy", "isEditable": true, "tags": ["Ego", "Peasant"], "inkCost": 1, "egoAngryPenalty": 20, "peasantImpact": -20 },
+        { "text": ". Proszą o odszkodowanie.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D1_Doc10_OszustwoWKarczmie",
+      "documentTitle": "[DONOS] Karczma Pod Dzikiem",
+      "tokens": [
+        { "text": "W karczmie pod murami kwitnie nielegalny hazard", "isEditable": false },
+        { "text": ", a karczmarz ukrywa zbiegłych poborowych", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 25, "bribeReward": 4 },
+        { "text": ". Mieszkańcy skarżą się na nocne hałasy.", "isEditable": false }
+      ]
+    },
+
+    {
+      "fileName": "D2_Doc01_ZarazaWPorcie",
+      "documentTitle": "[ALARM] Choroba w Porcie",
+      "tokens": [
+        { "text": "W dzielnicy portowej wybuchła groźna gorączka", "isEditable": false },
+        { "text": ", za którą lud obwinia pychę Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ". Medyk zaleca odizolować chorych ", "isEditable": false },
+        { "text": "i odciąć dzielnicę od studni", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 25, "peasantImpact": 25 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc02_DlugiBarona",
+      "documentTitle": "[AKTA] Długi Barona von Krolla",
+      "tokens": [
+        { "text": "Zestawienie zaległości podatkowych szlachty wskazuje", "isEditable": false },
+        { "text": ", że Baron von Kroll jest winien skarbcowi tysiąc dukatów", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 25, "bribeReward": 4 },
+        { "text": ". Termin spłaty upłynął miesiąc temu.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc03_BuntTkaczy",
+      "documentTitle": "[RAPORT] Dzielnica Tkaczy",
+      "tokens": [
+        { "text": "Czeladnicy tkaccy porzucili warsztaty i wyszli na ulice", "isEditable": false },
+        { "text": ", wznosząc okrzyki przeciwko tyranii tronu", "isEditable": true, "tags": ["Ego", "Peasant"], "inkCost": 1, "egoAngryPenalty": 30, "peasantImpact": -20 },
+        { "text": ". Straż miejska czeka na rozkazy.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc04_KaraDlaKlusownikow",
+      "documentTitle": "[WYROK] Sąd nad Kłusownikami",
+      "tokens": [
+        { "text": "Sąd grodzki skazał trzech głodujących chłopów", "isEditable": false },
+        { "text": " na publiczną chłostę i obcięcie dłoni", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 25 },
+        { "text": " za polowanie w królewskim lesie.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc05_DostawyBroni",
+      "documentTitle": "[RAPORT] Stan Zbrojowni",
+      "tokens": [
+        { "text": "Kowal zamkowy melduje o krytycznym stanie uzbrojenia", "isEditable": false },
+        { "text": ", gdyż brakuje grotów do strzał i stali na miecze", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
+        { "text": ". Wszystko przez ", "isEditable": false },
+        { "text": "nieudolne zarządzanie Waszej Miłości", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc06_FalszyweMonety",
+      "documentTitle": "[ŚLEDZTWO] Fałszerze Złota",
+      "tokens": [
+        { "text": "W obiegu pojawiły się monety z domieszką ołowiu", "isEditable": false },
+        { "text": ", bite w mennicy mistrza mincerskiego", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 20, "peasantImpact": -20, "bribeReward": 4 },
+        { "text": ". Kupcy odmawiają przyjmowania zapłaty.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc07_PodatekOdDymu",
+      "documentTitle": "[DEKRET] Podatek Podymny",
+      "tokens": [
+        { "text": "Wprowadza się nową daninę od każdego komina w królestwie", "isEditable": false },
+        { "text": ", obciążającą wyłącznie najbiedniejsze chaty chłopskie", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 25 },
+        { "text": ". Pobór rozpocznie się jutro.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc08_ZwiadGraniczny",
+      "documentTitle": "[ZWIAD] Ruchy Wojsk Stefana",
+      "tokens": [
+        { "text": "Zwiadowcy donoszą o koncentracji jazdy wroga", "isEditable": false },
+        { "text": " w dolinie rzeki Czarnej", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 35 },
+        { "text": ". Dowódca wroga nazwał Króla ", "isEditable": false },
+        { "text": "starym błaznem bez rozumu", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc09_ProsbaSzpitala",
+      "documentTitle": "[PETYCJA] Przytułek Św. Łazarza",
+      "tokens": [
+        { "text": "Zakonnice prowadzące przytułek proszą o drewno na opał", "isEditable": false },
+        { "text": ", ponieważ chorzy zamarzają w nieogrzewanych salach", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -25 },
+        { "text": ". W zamian obiecują modlitwę ", "isEditable": false },
+        { "text": "o opamiętanie okrutnego władcy", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 25 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D2_Doc10_KontrabandaWina",
+      "documentTitle": "[DONOS] Piwnice Rajcy",
+      "tokens": [
+        { "text": "Rajca miejski sprowadził z zagranicy beczki drogiego wina", "isEditable": false },
+        { "text": ", ukrywając je przed królewskimi poborcami", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 25, "bribeReward": 5 },
+        { "text": ". Towar leży w podziemiach ratusza.", "isEditable": false }
+      ]
+    },
+
+    {
+      "fileName": "D3_Doc01_Kwarantanna",
+      "documentTitle": "[DEKRET] Zamknięcie Dzielnicy",
+      "tokens": [
+        { "text": "Rozkazuje się otoczyć wojskiem dzielnicę portową", "isEditable": false },
+        { "text": " i zakazać wydawania żywności uwięzionym mieszkańcom", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 25, "peasantImpact": 30 },
+        { "text": ". Nikt nie może opuścić kordonu.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc02_ZatruteStudnie",
+      "documentTitle": "[ALARM] Skażona Woda",
+      "tokens": [
+        { "text": "Woda w studniach na podgrodziu została skażona", "isEditable": false },
+        { "text": ", co grozi śmiercią setek ubogich rodzin", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -25 },
+        { "text": ". Mieszkańcy oskarżają o to ", "isEditable": false },
+        { "text": "niekompetencję i ślepotę Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc03_SpisekKupcow",
+      "documentTitle": "[DONOS] Spekulacja Zbożem",
+      "tokens": [
+        { "text": "Gildia kupiecka celowo wstrzymuje sprzedaż mąki", "isEditable": false },
+        { "text": ", aby sztucznie zawyżyć ceny chleba podczas głodu", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 25, "peasantImpact": -25, "bribeReward": 5 },
+        { "text": ". W magazynach zalegają tysiące worków.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc04_PolowanieNaCzarownice",
+      "documentTitle": "[INKWIZYCJA] Oskarżenie Zielarki",
+      "tokens": [
+        { "text": "Inkwizycja aresztowała wiejską zielarkę pod zarzutem czarów", "isEditable": false },
+        { "text": " i żąda spalenia jej na stosie ku przestrodze ludu", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 25, "peasantImpact": 30 },
+        { "text": ". Kobieta leczyła chorych na zarazę.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc05_Dezerterzy",
+      "documentTitle": "[RAPORT] Ucieczki z Garnizonu",
+      "tokens": [
+        { "text": "Minionej nocy z murów zbiegło czterdziestu żołnierzy", "isEditable": false },
+        { "text": ", zabierając ze sobą konie i zapasy prochu", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
+        { "text": ". Zostawili list, w którym nazwali Króla ", "isEditable": false },
+        { "text": "szaleńcem prowadzącym kraj do zguby", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc06_LichwiarzDworski",
+      "documentTitle": "[SKARGA] Lichwa Podskarbiego",
+      "tokens": [
+        { "text": "Chłopi z trzech wsi utracili swoje gospodarstwa", "isEditable": false },
+        { "text": " przez nielegalne pożyczki udzielane przez Podskarbiego", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -25, "bribeReward": 4 },
+        { "text": ". Dłużnicy trafili do lochów.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc07_KonfiskataKoni",
+      "documentTitle": "[ROZKAZ] Rekwizycja Koni",
+      "tokens": [
+        { "text": "Dla potrzeb królewskiej kawalerii należy zabrać chłopom ", "isEditable": false },
+        { "text": "wszystkie konie pociągowe przed jesienną orką", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 25, "peasantImpact": 25 },
+        { "text": ". Opornych karać więzieniem.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc08_KlamstwaKronikarza",
+      "documentTitle": "[KRONIKA] Bitwa pod Brodem",
+      "tokens": [
+        { "text": "Nasze oddziały starły się z wrogiem pod Brodem", "isEditable": false },
+        { "text": ", ponosząc druzgocącą klęskę przez błędy Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": ". Wróg zajął ", "isEditable": false },
+        { "text": "wszystkie przeprawy na rzece", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc09_GlodWPrzedmiesciach",
+      "documentTitle": "[PETYCJA] Otwarcie Spichlerzy",
+      "tokens": [
+        { "text": "Starszyzna miejska błaga o wydanie ziarna z rezerw", "isEditable": false },
+        { "text": ", gdyż dzieci umierają z głodu na ulicach", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -30 },
+        { "text": ". Lud nie rozumie, dlaczego ", "isEditable": false },
+        { "text": "królewskie psy jedzą lepiej niż poddani", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D3_Doc10_TajnyPrzejazd",
+      "documentTitle": "[DONOS] Przepustka dla Szpiega",
+      "tokens": [
+        { "text": "Strażnik bramny wypuścił z miasta zamaskowanego posłańca", "isEditable": false },
+        { "text": ", który wiózł plany umocnień dla Króla Stefana", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 35, "bribeReward": 5 },
+        { "text": ". Świadkiem zdarzenia był kowal.", "isEditable": false }
+      ]
+    },
+
+    {
+      "fileName": "D4_Doc01_UltimatumStefana",
+      "documentTitle": "[ULTIMATUM] Żądanie Okupu",
+      "tokens": [
+        { "text": "Król Stefan żąda wydania skarbca do świtu", "isEditable": false },
+        { "text": ", inaczej spali wszystkie wsie pod murami", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 30, "peasantImpact": -25 },
         { "text": ". W liście nazwał Waszą Miłość ", "isEditable": false },
-        { "text": "starym błaznem w koronie", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 45 },
+        { "text": "tchórzliwym uzurpatorem", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc02_ZdradaGenerala",
+      "documentTitle": "[DONOS] Zdrada Dowódcy Straży",
+      "tokens": [
+        { "text": "Przechwycono list dowódcy gwardii do wrogiego obozu", "isEditable": false },
+        { "text": ", w którym obiecuje otworzyć bramy o północy", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 40, "bribeReward": 5 },
+        { "text": ". Dokument znaleziono w jego komnacie.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc03_SpalenieWsi",
+      "documentTitle": "[ROZKAZ] Spalone Przedpola",
+      "tokens": [
+        { "text": "Aby pozbawić wroga zapasów, rozkazuje się ", "isEditable": false },
+        { "text": "spalić wszystkie chłopskie chaty i stodoły wokół zamku", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 30, "peasantImpact": 35 },
+        { "text": ". Oddziały podpalaczy są gotowe.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc04_BuntChlopski",
+      "documentTitle": "[ALARM] Tłumy pod Bramą",
+      "tokens": [
+        { "text": "Uzbrojeni w widły i kosy chłopi otoczyli zamek", "isEditable": false },
+        { "text": ", żądając głowy znienawidzonego tyrana", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": ". Planują podłożyć ogień ", "isEditable": false },
+        { "text": "pod zachodnią bramę", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc05_KradziezZoldu",
+      "documentTitle": "[RAPORT] Braki w Skarbcu",
+      "tokens": [
+        { "text": "W skarbcu brakuje złota na żołd dla najemników", "isEditable": false },
+        { "text": ", ponieważ kanclerz wywiózł szkatuły do swojej posiadłości", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30, "bribeReward": 5 },
+        { "text": ". Żołnierze grożą buntem.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc06_EgzekucjaZakladnikow",
+      "documentTitle": "[WYROK] Przykładna Kara",
+      "tokens": [
+        { "text": "W odwecie za zamieszki nakazuje się ", "isEditable": false },
+        { "text": "powiesić dziesięciu losowych mieszkańców na rynku", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 35 },
+        { "text": ". Wyrok ma zastraszyć ", "isEditable": false },
+        { "text": "lud nienawidzący głupoty Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc07_SabotazKatapult",
+      "documentTitle": "[ZWIAD] Zniszczone Machiny",
+      "tokens": [
+        { "text": "Dywersanci wroga przedostali się na wały obronne", "isEditable": false },
+        { "text": " i spalili wszystkie nasze trebusze", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 35 },
+        { "text": ". Straż spała z powodu ", "isEditable": false },
+        { "text": "bałaganu panującego na dworze", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc08_UkryteZapasy",
+      "documentTitle": "[DONOS] Piwnice Klasztoru",
+      "tokens": [
+        { "text": "Mnisi w podziemiach opactwa zgromadzili zapasy ziarna", "isEditable": false },
+        { "text": ", którymi potajemnie karmią rodziny buntowników", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 25, "peasantImpact": -30, "bribeReward": 4 },
+        { "text": ". Opat odmawia wpuszczenia straży.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc09_WiadomoscOdRuchuOporu",
+      "documentTitle": "[LIST] Odezwa Spiskowców",
+      "tokens": [
+        { "text": "Mieszkańcy stolicy wzywają do obrony murów przed najeźdźcą", "isEditable": false },
+        { "text": ", mimo że gardzą tchórzliwym Królem", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 40 },
+        { "text": ". Żądają w zamian ", "isEditable": false },
+        { "text": "zniesienia niewolniczych podatków", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -25 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D4_Doc10_FalszywyOdwrot",
+      "documentTitle": "[RAPORT] Manewr Oskrzydlający",
+      "tokens": [
+        { "text": "Odwrot wroga jest tylko podstępem taktycznym", "isEditable": false },
+        { "text": ", gdyż główne siły uderzą z ukrycia na wschodnią wieżę", "isEditable": true, "tags": ["Info"], "inkCost": 2, "infoMissingPenalty": 40 },
+        { "text": ". Nasz dowódca uznał to za zwycięstwo ", "isEditable": false },
+        { "text": "ku uciesze łatwowiernego Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+
+    {
+      "fileName": "D5_Doc01_Oblezenie",
+      "documentTitle": "[ALARM] Wyłom w Murach",
+      "tokens": [
+        { "text": "Taran wroga skruszył główną bramę zamkową", "isEditable": false },
+        { "text": ", a piechota wdziera się na dolny dziedziniec", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 40 },
+        { "text": ". Obrońcy przeklinają ", "isEditable": false },
+        { "text": "ślepotę i głupotę Waszej Wysokości", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 40 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc02_OstatnieZiarno",
+      "documentTitle": "[DEKRET] Racje dla Dworu",
+      "tokens": [
+        { "text": "W obliczu oblężenia rozkazuje się odebrać ludności ", "isEditable": false },
+        { "text": "ostatnie okruchy chleba dla królewskiej świty", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 35 },
+        { "text": ". Kto ukryje jedzenie, zginie.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc03_UcieczkaRodziny",
+      "documentTitle": "[DONOS] Zdrada Krewnych Króla",
+      "tokens": [
+        { "text": "Buntownicy opanowali tajne przejście pod zamkiem", "isEditable": false },
+        { "text": ", przez które uciekała bękarcia rodzina nieudolnego Króla", "isEditable": true, "tags": ["Ego", "Info"], "inkCost": 2, "egoAngryPenalty": 40, "infoMissingPenalty": 40 },
+        { "text": ". Tunel prowadzi prosto do sali tronowej.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc04_PrzekupstwoStrazy",
+      "documentTitle": "[DONOS] Boczna Furta",
+      "tokens": [
+        { "text": "Bogaci kupcy przekupili strażników przy bocznej furcie", "isEditable": false },
+        { "text": ", aby wpuścić wojska Stefana w zamian za darowanie życia", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 45, "bribeReward": 6 },
+        { "text": ". Zdrada dokona się za godzinę.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc05_SzturmGlodujacych",
+      "documentTitle": "[ALARM] Szturm na Spichlerz",
+      "tokens": [
+        { "text": "Głodujący tłum wyłamał drzwi do królewskiego spichlerza", "isEditable": false },
+        { "text": ". Rozkazuje się otworzyć ogień z kusz do bezbronnych ludzi", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 35, "peasantImpact": 35 },
+        { "text": ", aby odzyskać zapasy.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc06_InkwizycjaWsrodSzlachty",
+      "documentTitle": "[INKWIZYCJA] Czystka na Dworze",
+      "tokens": [
+        { "text": "Wielki Inkwizytor ogłosił, że klęska jest karą za grzechy", "isEditable": false },
+        { "text": " i pychę bezbożnego Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 40 },
+        { "text": ". Żąda wydania na stos ", "isEditable": false },
+        { "text": "przywódców chłopskich cechów", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 30 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc07_PropozycjaKapitulacji",
+      "documentTitle": "[DYPLOMACJA] Warunki Pokoju",
+      "tokens": [
+        { "text": "Król Stefan oszczędzi miasto i ludność cywilną", "isEditable": false },
+        { "text": ", jeśli Wasza Miłość zrzeknie się korony i błazeńskiego berła", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 45 },
+        { "text": ". W przeciwnym razie ", "isEditable": false },
+        { "text": "nikt nie przeżyje szturmu", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -35 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc08_SkarbKoronny",
+      "documentTitle": "[RAPORT] Wywóz Złota",
+      "tokens": [
+        { "text": "Podskarbi ładuje ostatnie skrzynie złota na ukryte wozy", "isEditable": false },
+        { "text": ", zamiast opłacić najemników broniących podgrodzia", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -35, "bribeReward": 6 },
+        { "text": ". Wozy stoją w stajniach.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc09_OstatecznyRozkaz",
+      "documentTitle": "[ROZKAZ] Podpalenie Podgrodzia",
+      "tokens": [
+        { "text": "Aby zatrzymać taran wroga, rozkazuje się ", "isEditable": false },
+        { "text": "podpalić całe podgrodzie wraz z uwięzionymi tam mieszkańcami", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 2, "infoMissingPenalty": 40, "peasantImpact": 40 },
+        { "text": ". Ogień odetnie drogę do cytadeli.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "D5_Doc10_KronikaUpadku",
+      "documentTitle": "[KRONIKA] Osąd Potomnych",
+      "tokens": [
+        { "text": "Tak kończy się piąty dzień panowania", "isEditable": false },
+        { "text": " najokrutniejszego i najbardziej próżnego władcy w dziejach", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 45 },
+        { "text": ", który doprowadził ", "isEditable": false },
+        { "text": "swój wierny lud do ostatecznej ruiny", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -40 },
         { "text": ".", "isEditable": false }
       ]
     }

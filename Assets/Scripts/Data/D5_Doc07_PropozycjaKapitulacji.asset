@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: D5_Doc07_PropozycjaKapitulacji
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: '[DYPLOMACJA] Warunki Pokoju'
+  tokens:
+  - text: "Kr\xF3l Stefan oszcz\u0119dzi miasto i ludno\u015B\u0107 cywiln\u0105"
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", je\u015Bli Wasza Mi\u0142o\u015B\u0107 zrzeknie si\u0119 korony i b\u0142aze\u0144skiego
+      ber\u0142a"
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 45
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: '. W przeciwnym razie '
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: "nikt nie prze\u017Cyje szturmu"
+    isEditable: 1
+    tags: 4
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: -35
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

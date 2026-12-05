@@ -10,42 +10,47 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
-  m_Name: Doc_02_PodatekZbozowy
+  m_Name: D1_Doc02_PodatekZbozowy
   m_EditorClassIdentifier: Assembly-CSharp::DocumentData
-  documentTitle: Dekret o Rekwizycji Ziarna
+  documentTitle: '[DEKRET] Rekwizycja Ziarna'
   tokens:
   - text: "Rozkaz poborowy: z wioski D\u0119bowo zarekwirowa\u0107 "
     isEditable: 0
     tags: 0
     inkCost: 1
-    egoAngryPenalty: 25
-    infoMissingPenalty: 25
-    peasantImpact: 15
-  - text: WSZYSTKIE
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: wszystkie
     isEditable: 1
     tags: 4
     inkCost: 1
-    egoAngryPenalty: 25
-    infoMissingPenalty: 25
-    peasantImpact: 25
-  - text: " zapasy ziarna na rzecz gwardii, pozostawiaj\u0105c ch\u0142op\xF3w "
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 20
+    bribeReward: 0
+  - text: ' zapasy ziarna na rzecz gwardii'
     isEditable: 0
     tags: 0
     inkCost: 1
-    egoAngryPenalty: 25
-    infoMissingPenalty: 25
-    peasantImpact: 15
-  - text: BEZ
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ", w tym ziarno siewne na wiosn\u0119"
     isEditable: 1
     tags: 4
     inkCost: 1
-    egoAngryPenalty: 25
-    infoMissingPenalty: 25
-    peasantImpact: 25
-  - text: " \u015Brodk\xF3w na zim\u0119."
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 20
+    bribeReward: 0
+  - text: .
     isEditable: 0
     tags: 0
     inkCost: 1
-    egoAngryPenalty: 25
-    infoMissingPenalty: 25
-    peasantImpact: 15
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
