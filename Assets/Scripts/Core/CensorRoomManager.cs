@@ -49,6 +49,7 @@ public class CensorRoomManager : MonoBehaviour
     [SerializeField] private GameObject demoVictoryPanel;
     [SerializeField] private TextMeshProUGUI shopDucatsText;
 
+    /*
     [Header("Zasoby i Ekonomia")]
     public float maxCandleWax = 60f;
     public float currentCandleWax = 60f;
@@ -56,6 +57,22 @@ public class CensorRoomManager : MonoBehaviour
     public int currentInk = 3;
     public int ducats = 0;
     public int baseDailyWage = 3; // Symboliczna płaca od Króla za przetrwany dzień
+
+    
+
+    [Header("Nastroje Świata (0 - 100)")]
+    [FormerlySerializedAs("kingWrath")]
+    public int kingMood = 50;      // <= 0 -> Ścięcie
+    public int peasantMood = 50;   // <= 0 -> Nabicie na widły
+
+    
+
+    private int _currentDayIndex = 0;
+    private int _currentDocIndex = 0;
+    private int _dailyBribesEarned = 0;
+    private bool _isShiftActive = false;
+
+    */
 
     [Header("Ceny i Wartości Ulepszeń w Sklepie")]
     public int inkUpgradeCost = 5;
@@ -70,11 +87,6 @@ public class CensorRoomManager : MonoBehaviour
     public int peasantTributeCost = 4;
     public int peasantTributeMoodBoost = 20;
 
-    [Header("Nastroje Świata (0 - 100)")]
-    [FormerlySerializedAs("kingWrath")]
-    public int kingMood = 50;      // <= 0 -> Ścięcie
-    public int peasantMood = 50;   // <= 0 -> Nabicie na widły
-
     [Header("Zdarzenia dla Grafika / Audio")]
     public UnityEvent onInkUsed;
     public UnityEvent onDocumentSealed;
@@ -82,11 +94,7 @@ public class CensorRoomManager : MonoBehaviour
     public UnityEvent onDemoCompleted;
     public UnityEvent<string> onGameOver;
 
-    private int _currentDayIndex = 0;
-    private int _currentDocIndex = 0;
-    private int _dailyBribesEarned = 0;
-    private bool _isShiftActive = false;
-
+    [SerializeField] PlayerStatus playerStatus;
     private void Start()
     {
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
