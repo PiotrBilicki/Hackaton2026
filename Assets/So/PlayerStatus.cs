@@ -23,4 +23,33 @@ public class PlayerStatus : ScriptableObject
     public int _currentDocIndex = 0;
     public int _dailyBribesEarned = 0;
     public bool _isShiftActive = false;
+
+    [Header("Backupy")]
+    [SerializeField] float maxCandleWax_Backup = 60f;
+    [SerializeField] int maxInk_Backup = 3;
+    [SerializeField] int ducats_Backup = 0;
+    [SerializeField] int kingMood_Backup = 50;   
+    [SerializeField] int peasantMood_Backup = 50;
+    [SerializeField] int _currentDayIndex_Backup = 0;
+
+    public void SaveBackup()
+    {
+        maxCandleWax_Backup = maxCandleWax;
+        maxInk_Backup = maxInk;
+        ducats_Backup = ducats;
+        kingMood_Backup = kingMood;
+        peasantMood_Backup = peasantMood;
+        _currentDayIndex_Backup = _currentDayIndex;
+    }
+
+    public void LoadBackup()
+    {
+        maxCandleWax = maxCandleWax_Backup;
+        maxInk = maxInk_Backup;
+        ducats = ducats_Backup;
+        kingMood = kingMood_Backup;
+        peasantMood = peasantMood_Backup;
+        _currentDayIndex = _currentDayIndex_Backup;
+    }
+
 }

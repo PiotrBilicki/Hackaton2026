@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f82bbff0918ae3f44b825044d407dd9c, type: 3}
-  m_Name: OnEnterMenu
+  m_Name: OnEnterMenu_LB
   m_EditorClassIdentifier: Assembly-CSharp::VoidBroadcastSO

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
@@ -12,12 +13,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] RectTransform twiningImage;
 
     [SerializeField] VoidBroadcastSO onEnterGame;
-    [SerializeField] VoidBroadcastSO onEnterMenu;
+    [SerializeField] VoidBroadcastSO onEnterMenu_LB;
+    [SerializeField] VoidBroadcastSO onEnterMenu_SB;
     [SerializeField] VoidBroadcastSO onGameClose_Save;
+    
 
     [SerializeField] private float curtainDuration = 0.5f;
 
     [SerializeField] UnityEvent onGateOpen;
+
+
+    [SerializeField] private GameObject pauseCanvas;
+    bool isPaused = false;
+    [SerializeField] SceneID currentScene = SceneID.MENU;
     void Awake()
     {
         if (instance == null)
@@ -31,12 +39,14 @@ public class GameManager : MonoBehaviour
         }
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(twiningCanvas);
+        DontDestroyOnLoad(pauseCanvas);
 
         twiningCanvas.overrideSorting = true;
         twiningCanvas.sortingOrder = 10000;
 
         onEnterGame.eventBroadcast += LoadGame;
-        onEnterMenu.eventBroadcast += LoadMenu;
+        onEnterMenu_LB.eventBroadcast += LoadMenu_LoadBackup;
+        onEnterMenu_SB.eventBroadcast += LoadMenu_SaveBackup;
         onGameClose_Save.eventBroadcast += SaveAClose;
 
 
@@ -54,6 +64,7 @@ public class GameManager : MonoBehaviour
         playerStatus.kingMood = KingM;
         playerStatus.peasantMood = PesM;
         playerStatus._currentDayIndex = DayI;
+        playerStatus.SaveBackup();
 
     }
 
@@ -89,6 +100,9 @@ public class GameManager : MonoBehaviour
         onGateOpen?.Invoke();
         yield return AnimateCurtain(true);
 
+        isPaused = false;
+        pauseCanvas.SetActive(isPaused);
+
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
         while (!operation.isDone)
         {
@@ -99,6 +113,8 @@ public class GameManager : MonoBehaviour
         onGateOpen?.Invoke();
 
         yield return AnimateCurtain(false);
+
+        currentScene = sceneID;
     }
 
     private IEnumerator AnimateCurtain(bool show)
@@ -137,12 +153,25 @@ public class GameManager : MonoBehaviour
         }
 
         twiningImage.anchoredPosition = target;
+
     }
 
     void LoadMenu()
     {
-        StartCoroutine(SwitchScene(SceneID.MENU));
         
+        
+    }
+
+    void LoadMenu_LoadBackup()
+    {
+        playerStatus.LoadBackup();
+        StartCoroutine(SwitchScene(SceneID.MENU));
+    }
+
+    void LoadMenu_SaveBackup()
+    {
+        playerStatus.LoadBackup();
+        StartCoroutine(SwitchScene(SceneID.MENU));
     }
 
     void LoadGame()
@@ -164,7 +193,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] PlayerStatus playerStatus;
     void SaveAClose()
     {
-        Debug.Log("ss");
         PlayerPrefs.SetFloat("MaxCV", playerStatus.maxCandleWax);
         PlayerPrefs.SetFloat("MaxIK", playerStatus.maxInk);
         PlayerPrefs.SetInt("Ducats", playerStatus.ducats);
@@ -172,6 +200,8 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt("PesM", playerStatus.peasantMood);
         PlayerPrefs.SetInt("DayI", playerStatus._currentDayIndex);
         PlayerPrefs.Save();
+
+        Application.Quit();
     }
 
     void Start()
@@ -182,7 +212,8 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         onEnterGame.eventBroadcast -= LoadGame;
-        onEnterMenu.eventBroadcast -= LoadMenu;
+        onEnterMenu_LB.eventBroadcast -= LoadMenu_LoadBackup;
+        onEnterMenu_SB.eventBroadcast -= LoadMenu_SaveBackup;
 
         if (instance == this)
         {
@@ -190,9 +221,26 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if ((Keyboard.current != null &&  Keyboard.current.escapeKey.wasPressedThisFrame) && canPause())
+        {
+            PauseScreen();
+        }
+    }
+
+
+    void PauseScreen()
+    {
+
+        isPaused = !isPaused;
+        pauseCanvas.SetActive(isPaused);
+    }
+
+    bool canPause()
+    {
+        return true;
+        if (currentScene == SceneID.GAME) return true;
+        return false;
     }
 }
