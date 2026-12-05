@@ -264,8 +264,9 @@ public class GameManager : MonoBehaviour
 
     bool canPause()
     {
-        return true;
         if (currentScene == SceneID.GAME) return true;
         return false;
     }
+
+
 }
