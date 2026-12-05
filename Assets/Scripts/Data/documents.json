@@ -1,0 +1,69 @@
+{
+  "documents": [
+    {
+      "fileName": "Doc_01_RaportZFrontu",
+      "documentTitle": "Depesza z Twierdzy Północnej",
+      "tokens": [
+        { "text": "Wasza Wysokość, nasz ", "isEditable": false },
+        { "text": "tchórzliwy i ślepy", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": " dowódca poddał ", "isEditable": false },
+        { "text": "Twierdzę Północną", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 40 },
+        { "text": ". Wróg posiada ", "isEditable": false },
+        { "text": "trzy katapulty", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
+        { "text": " i kpi z ", "isEditable": false },
+        { "text": "Twojej żałosnej taktyki", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 35 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "Doc_02_PodatekZbozowy",
+      "documentTitle": "Dekret o Rekwizycji Ziarna",
+      "tokens": [
+        { "text": "Rozkaz poborowy: z wioski Dębowo zarekwirować ", "isEditable": false },
+        { "text": "WSZYSTKIE", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 25 },
+        { "text": " zapasy ziarna na rzecz gwardii, pozostawiając chłopów ", "isEditable": false },
+        { "text": "BEZ", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": 25 },
+        { "text": " środków na zimę.", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "Doc_03_ZarazaWPorterze",
+      "documentTitle": "List od Medyka Miejskiego",
+      "tokens": [
+        { "text": "W dzielnicy portowej wybuchła ", "isEditable": false },
+        { "text": "czarna ospa", "isEditable": true, "tags": ["Info", "Peasant"], "inkCost": 1, "infoMissingPenalty": 30, "peasantImpact": -25 },
+        { "text": ". Lud szepcze, że to kara za ", "isEditable": false },
+        { "text": "obżarstwo i pychę Króla", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 40 },
+        { "text": ". Należy natychmiast ", "isEditable": false },
+        { "text": "zamknąć bramy miasta", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 35 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "Doc_04_PulapkaRodzinna",
+      "documentTitle": "Tajny Donos Inkwizycji",
+      "tokens": [
+        { "text": "Buntownicy ukryli broń w ", "isEditable": false },
+        { "text": "dzielnicy Twojej bękarciej rodziny", "isEditable": true, "tags": ["Ego", "Info"], "inkCost": 2, "egoAngryPenalty": 35, "infoMissingPenalty": 35 },
+        { "text": " i planują atak ", "isEditable": false },
+        { "text": "o północy", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 30 },
+        { "text": ". Straż miejska jest ", "isEditable": false },
+        { "text": "przekupiona i bezużyteczna", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 25 },
+        { "text": ".", "isEditable": false }
+      ]
+    },
+    {
+      "fileName": "Doc_05_Ultimatum",
+      "documentTitle": "Poselstwo Króla Stefana",
+      "tokens": [
+        { "text": "Król Stefan żąda ", "isEditable": false },
+        { "text": "500 skrzyń złota", "isEditable": true, "tags": ["Info"], "inkCost": 1, "infoMissingPenalty": 40 },
+        { "text": " do jutrzejszego świtu, inaczej spali ", "isEditable": false },
+        { "text": "wszystkie wsie pod murami", "isEditable": true, "tags": ["Peasant"], "inkCost": 1, "peasantImpact": -30 },
+        { "text": ". W liście nazwał Waszą Miłość ", "isEditable": false },
+        { "text": "starym błaznem w koronie", "isEditable": true, "tags": ["Ego"], "inkCost": 1, "egoAngryPenalty": 45 },
+        { "text": ".", "isEditable": false }
+      ]
+    }
+  ]
+}
