@@ -72,6 +72,7 @@ public class GameManager : MonoBehaviour
         playerStatus._currentDayIndex = DayI;
         playerStatus.SaveBackup();
 
+        SetCustomCursor();
     }
 
     public enum SceneID
@@ -269,4 +270,30 @@ public class GameManager : MonoBehaviour
     }
 
 
+
+    [Header("Cursor")]
+    [SerializeField] private Texture2D cursorTexture;
+
+    [SerializeField] private Vector2 hotspot = Vector2.zero;
+
+
+    public void SetCustomCursor()
+    {
+        Cursor.SetCursor(
+            cursorTexture,
+            hotspot,
+            CursorMode.Auto
+        );
+
+        Cursor.visible = true;
+    }
+
+    public void ResetCursor()
+    {
+        Cursor.SetCursor(
+            null,
+            Vector2.zero,
+            CursorMode.Auto
+        );
+    }
 }
