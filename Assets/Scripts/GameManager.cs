@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
         onEnterGame.eventBroadcast += LoadGame;
         onEnterMenu_LB.eventBroadcast += LoadMenu_LoadBackup;
         onEnterMenu_SB.eventBroadcast += LoadMenu_SaveBackup;
-        onEnterMenu_SB.eventBroadcast += LoadMenu_Reset;
+        onEnterMenu_RS.eventBroadcast += LoadMenu_Reset;
         onGameClose_Save.eventBroadcast += SaveAClose;
 
 
@@ -223,7 +223,7 @@ public class GameManager : MonoBehaviour
         onEnterGame.eventBroadcast -= LoadGame;
         onEnterMenu_LB.eventBroadcast -= LoadMenu_LoadBackup;
         onEnterMenu_SB.eventBroadcast -= LoadMenu_SaveBackup;
-        onEnterMenu_SB.eventBroadcast -= LoadMenu_Reset;
+        onEnterMenu_RS.eventBroadcast -= LoadMenu_Reset;
 
         if (instance == this)
         {
