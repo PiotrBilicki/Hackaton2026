@@ -507,6 +507,8 @@ MonoBehaviour:
   currentScene: 0
   playerStatus: {fileID: 11400000, guid: fe1f9b2da60e8b04bb4df3db582ee6b5, type: 2}
   playerStatusDefautl: {fileID: 11400000, guid: 9594e1dae0a97f6498c99f3834966451, type: 2}
+  cursorTexture: {fileID: 2800000, guid: 14086e1426c41db49891508be285f0ae, type: 3}
+  hotspot: {x: 0, y: 32}
 --- !u!4 &658122922
 Transform:
   m_ObjectHideFlags: 0
