@@ -407,6 +407,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b308977d73e01941ae791b98660c1c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
+  tickFromStart: 0
+  onTick: {fileID: 11400000, guid: 82e0a50a38017bb4c96f5184ca2b8cd1, type: 2}
 --- !u!114 &201969450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1180,6 +1182,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fddbdccf4e7fca4e89ddc7f922ada93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeSleder
+  timeChanged: {fileID: 11400000, guid: 82e0a50a38017bb4c96f5184ca2b8cd1, type: 2}
+  sliderMain: {fileID: 1393775797}
+  sliderChild: {fileID: 1913991532}
 --- !u!114 &1393775799
 MonoBehaviour:
   m_ObjectHideFlags: 0
