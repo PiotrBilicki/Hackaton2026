@@ -237,7 +237,7 @@ public class CensorRoomManager : MonoBehaviour
         {
             TriggerGameOver(
                 "WYROK: ZDRADA STANU",
-                "Cierpliwość Króla dobiegła końca. Twój ostatni pergamin przypieczętował Twój los — o świcie kat na dziedzińcu oddzielił Twoją głowę od reszty ciała.",
+                "Cierpliwosc Krola dobiegla kolca. Twoj ostatni pergamin przypieczetowal Twoj los - o swicie kat na dziedzincu oddzielil Twoją glowe od reszty ciala.",
                 kingExecutionSprite);
             return true;
         }
@@ -245,8 +245,8 @@ public class CensorRoomManager : MonoBehaviour
         if (peasantMood <= 0)
         {
             TriggerGameOver(
-                "BUNT LUDU: SZTURM NA CYTADELĘ",
-                "Doprowadzony do ostateczności tłum wyłamał bramy zamku. Nikt nie słuchał Twoich tłumaczeń — dla chłopów byłeś piórem tyrana. Skończyłeś na widłach.",
+                "BUNT LUDU: SZTURM NA CYTADELE",
+                "Doprowadzony do ostatecznosci tlum wylamal bramy zamku. Nikt nie sluchal Twoich tlumaczen - dla chlopow byles piorem tyrana. Skonczyles na widlach.",
                 peasantRevoltSprite
             );
             return true;
