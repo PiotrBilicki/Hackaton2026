@@ -236,18 +236,17 @@ public class CensorRoomManager : MonoBehaviour
         if (kingMood <= 0)
         {
             TriggerGameOver(
-                "SENTENCE: HIGH TREASON",
-                "The King's patience has run dry. Your latest parchment sealed your fate - at dawn in the courtyard, the headsman's axe separated your head from your shoulders.",
-                kingExecutionSprite
-            );
+                "WYROK: ZDRADA STANU",
+                "Cierpliwość Króla dobiegła końca. Twój ostatni pergamin przypieczętował Twój los — o świcie kat na dziedzińcu oddzielił Twoją głowę od reszty ciała.",
+                kingExecutionSprite);
             return true;
         }
 
         if (peasantMood <= 0)
         {
             TriggerGameOver(
-                "PEASANT REVOLT: STORMING THE CITADEL",
-                "Driven to desperation, the mob breached the castle gates. Nobody cared for your excuses—to the common folk, you were the tyrant's quill. You met your end on a pitchfork.",
+                "BUNT LUDU: SZTURM NA CYTADELĘ",
+                "Doprowadzony do ostateczności tłum wyłamał bramy zamku. Nikt nie słuchał Twoich tłumaczeń — dla chłopów byłeś piórem tyrana. Skończyłeś na widłach.",
                 peasantRevoltSprite
             );
             return true;
@@ -270,7 +269,7 @@ public class CensorRoomManager : MonoBehaviour
                 gameOverDescriptionText.text = description;
 
             if (gameOverStatsText != null)
-                gameOverStatsText.text = $"Days Survived: {_currentDayIndex} / {days.Count}  |  Ducats Accumulated: {ducats}";
+                gameOverStatsText.text = $"Przetrwane dni: {_currentDayIndex} / {days.Count}  |  Zgromadzone dukaty: {ducats}";
 
             if (gameOverIllustrationImage != null)
             {
@@ -308,10 +307,9 @@ public class CensorRoomManager : MonoBehaviour
         if (daySummaryText != null)
         {
             daySummaryText.text =
-                $"Day {_currentDayIndex + 1} completed!\n" +
-                $"Royal Pay: +{baseDailyWage} ducats\n" +
-                $"Bribes from Letters: +{_dailyBribesEarned} ducats\n" +
-                $"Earned: {ducats} ducats";
+               $"Dzień {_currentDayIndex + 1} zakończony!\n" +
+                $"Żołd królewski: +{baseDailyWage} dukatów\n" +
+                $"Łapówki z listów: +{_dailyBribesEarned} dukatów";
         }
 
         if (shopPanel != null) shopPanel.SetActive(true);
@@ -390,7 +388,7 @@ public class CensorRoomManager : MonoBehaviour
 
     private void UpdateDucatsUI()
     {
-        string formatted = $"Ducats: {ducats}";
+        string formatted = $"Dukaty: {ducats}";
 
         if (ducatsText != null)
             ducatsText.text = formatted;
@@ -413,7 +411,7 @@ public class CensorRoomManager : MonoBehaviour
         if (dayProgressText != null)
         {
             int totalDocs = days[_currentDayIndex].documents.Count;
-            dayProgressText.text = $"Day {_currentDayIndex + 1}/{days.Count} | Letter {_currentDocIndex + 1}/{totalDocs}";
+            dayProgressText.text = $"Dzień {_currentDayIndex + 1}/{days.Count}  |  List {_currentDocIndex + 1}/{totalDocs}";
         }
     }
 
