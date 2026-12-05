@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 [Serializable]
 public class DaySchedule
@@ -24,6 +25,15 @@ public class CensorRoomManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI inkAmountText;
     [SerializeField] private TextMeshProUGUI ducatsText;
     [SerializeField] private TextMeshProUGUI dayProgressText; // np. "Dzień 1/5 | List 3/10"
+
+    [Header("Panel Game Over")]
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private TextMeshProUGUI gameOverTitleText;
+    [SerializeField] private TextMeshProUGUI gameOverDescriptionText;
+    [SerializeField] private TextMeshProUGUI gameOverStatsText;
+    [SerializeField] private Image gameOverIllustrationImage;
+    [SerializeField] private Sprite kingExecutionSprite;
+    [SerializeField] private Sprite peasantRevoltSprite;
 
     [Header("Paski Nastrojów (0 = Śmierć, 100 = Pełne zadowolenie)")]
     [FormerlySerializedAs("kingWrathSlider")]
@@ -79,6 +89,7 @@ public class CensorRoomManager : MonoBehaviour
 
     private void Start()
     {
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (shopPanel != null) shopPanel.SetActive(false);
         if (demoVictoryPanel != null) demoVictoryPanel.SetActive(false);
 
@@ -224,22 +235,57 @@ public class CensorRoomManager : MonoBehaviour
     {
         if (kingMood <= 0)
         {
-            TriggerGameOver("Nastrój Króla sięgnął dna. Zostałeś ścięty na dziedzińcu.");
+            TriggerGameOver(
+                "SENTENCE: HIGH TREASON",
+                "The King's patience has run dry. Your latest parchment sealed your fate - at dawn in the courtyard, the headsman's axe separated your head from your shoulders.",
+                kingExecutionSprite
+            );
             return true;
         }
+
         if (peasantMood <= 0)
         {
-            TriggerGameOver("Chłopstwo wpadło w szał. Zostałeś nabity na widły!");
+            TriggerGameOver(
+                "PEASANT REVOLT: STORMING THE CITADEL",
+                "Driven to desperation, the mob breached the castle gates. Nobody cared for your excuses—to the common folk, you were the tyrant's quill. You met your end on a pitchfork.",
+                peasantRevoltSprite
+            );
             return true;
         }
+
         return false;
     }
-
-    private void TriggerGameOver(string reason)
+    private void TriggerGameOver(string title, string description, Sprite illustration)
     {
         _isShiftActive = false;
-        Debug.LogError($"GAME OVER: {reason}");
-        onGameOver?.Invoke(reason);
+
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+
+            if (gameOverTitleText != null)
+                gameOverTitleText.text = title;
+
+            if (gameOverDescriptionText != null)
+                gameOverDescriptionText.text = description;
+
+            if (gameOverStatsText != null)
+                gameOverStatsText.text = $"Days Survived: {_currentDayIndex} / {days.Count}  |  Ducats Accumulated: {ducats}";
+
+            if (gameOverIllustrationImage != null)
+            {
+                gameOverIllustrationImage.sprite = illustration;
+                gameOverIllustrationImage.gameObject.SetActive(illustration != null);
+            }
+        }
+
+        onGameOver?.Invoke(title);
+    }
+    // Podepnij pod przycisk "Zagraj ponownie" (zarówno w GameOverPanel, jak i DemoVictoryPanel)
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void EndShift()
