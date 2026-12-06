@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d484d9f9fcb21c64ba927fa0709718be, type: 3}
   m_Name: PlayerStatus
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
-  maxCandleWax: 80
-  currentCandleWax: 66.350494
+  maxCandleWax: 50
+  currentCandleWax: 50
   maxInk: 3
   currentInk: 3
   ducats: 0
@@ -21,10 +21,10 @@ MonoBehaviour:
   kingMood: 50
   peasantMood: 50
   _currentDayIndex: 0
-  _currentDocIndex: 0
-  _dailyBribesEarned: 5
+  _currentDocIndex: 2
+  _dailyBribesEarned: 0
   _isShiftActive: 0
-  maxCandleWax_Backup: 80
+  maxCandleWax_Backup: 50
   maxInk_Backup: 3
   ducats_Backup: 0
   kingMood_Backup: 50
