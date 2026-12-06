@@ -874,6 +874,7 @@ MonoBehaviour:
   musicSource: {fileID: 658122925}
   sfxSource: {fileID: 658122924}
   playSFXEvent: {fileID: 11400000, guid: ac63df4441ca61645986a6fa88901a99, type: 2}
+  backGroundMusic: {fileID: 11400000, guid: 48700ebe3a1e7234db566e16929452cd, type: 2}
 --- !u!82 &658122924
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1925,7 +1926,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1604954836
 MonoBehaviour:
   m_ObjectHideFlags: 0

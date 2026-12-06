@@ -10,6 +10,8 @@ public class SoundManager : MonoBehaviour
     [Header("Event Channels")]
     [SerializeField] private SoundBroadcastSO playSFXEvent;
 
+    [SerializeField] Audio backGroundMusic;
+
     private bool isPrimary;
 
     private void Awake()
@@ -18,6 +20,8 @@ public class SoundManager : MonoBehaviour
 
         if (playSFXEvent != null)
             playSFXEvent.eventBroadcast += PlaySFX;
+
+        PlayMusic(backGroundMusic.Clip);
     }
 
     private void OnDestroy()
