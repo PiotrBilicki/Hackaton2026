@@ -741,7 +741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.31446534, g: 0.31446534, b: 0.31446534, a: 1}
+  m_Color: {r: 0.2830189, g: 0.2830189, b: 0.2830189, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3697,8 +3697,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.8930817, g: 0.8930817, b: 0.8930817, a: 1}
+    m_PressedColor: {r: 0.84276724, g: 0.84276724, b: 0.84276724, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -3907,8 +3907,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.8930817, g: 0.8930817, b: 0.8930817, a: 1}
+    m_PressedColor: {r: 0.84276724, g: 0.84276724, b: 0.84276724, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -4389,8 +4389,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.8930817, g: 0.8930817, b: 0.8930817, a: 1}
+    m_PressedColor: {r: 0.84276724, g: 0.84276724, b: 0.84276724, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5152,8 +5152,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.8930817, g: 0.8930817, b: 0.8930817, a: 1}
+    m_PressedColor: {r: 0.84276724, g: 0.84276724, b: 0.84276724, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5285,8 +5285,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.8930817, g: 0.8930817, b: 0.8930817, a: 1}
+    m_PressedColor: {r: 0.84276724, g: 0.84276724, b: 0.84276724, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -5921,8 +5921,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.836478, g: 0.836478, b: 0.836478, a: 1}
+    m_PressedColor: {r: 0.7484276, g: 0.7484276, b: 0.7484276, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -6503,6 +6503,30 @@ PrefabInstance:
     - target: {fileID: 6389610150036701697, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
       propertyPath: m_Name
       value: StartNextDayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.84276724
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.84276724
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.84276724
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.b
+      value: 0.8930817
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.g
+      value: 0.8930817
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.r
+      value: 0.8930817
       objectReference: {fileID: 0}
     - target: {fileID: 7581855256666325210, guid: 7f7d2003bc6cce94f863666072970e8f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
