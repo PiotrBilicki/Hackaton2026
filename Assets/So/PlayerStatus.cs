@@ -62,4 +62,14 @@ public class PlayerStatus : ScriptableObject
         _currentDayIndex = status._currentDayIndex;
     }
 
+    public bool IsEqual(PlayerStatus status)
+    {
+        return  maxCandleWax == status.maxCandleWax &&
+        maxInk == status.maxInk &&
+        ducats == status.ducats &&
+        kingMood == status.kingMood &&
+        peasantMood == status.peasantMood &&
+        _currentDayIndex == status._currentDayIndex;
+    }
+
 }

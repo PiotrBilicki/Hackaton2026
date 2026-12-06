@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: PenSound
   m_EditorClassIdentifier: Assembly-CSharp::Audio
   clip: {fileID: 8300000, guid: d796ef6f8d907964caf504eb36a78d8a, type: 3}
-  volume: 1
+  volume: 2

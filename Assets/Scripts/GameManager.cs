@@ -4,10 +4,11 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    static GameManager instance;
+    public static GameManager instance;
 
     [SerializeField] Canvas twiningCanvas;
     [SerializeField] RectTransform twiningImage;
@@ -38,6 +39,7 @@ public class GameManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
+
         }
         else
         {
@@ -186,10 +188,9 @@ public class GameManager : MonoBehaviour
 
     }
 
-    void LoadMenu()
+    public bool ContinueCanLoad()
     {
-        
-        
+        return !playerStatus.IsEqual(playerStatusDefautl);
     }
 
     void LoadMenu_LoadBackup()
@@ -209,6 +210,7 @@ public class GameManager : MonoBehaviour
     void LoadMenu_Reset()
     {
         playerStatus.Copy(playerStatusDefautl);
+        SeveIsGameNew(false);
         playerStatus.SaveBackup();
         Save();
         StartCoroutine(SwitchScene(SceneID.MENU));
@@ -216,12 +218,14 @@ public class GameManager : MonoBehaviour
 
     void LoadGame()
     {
+        SeveIsGameNew(true);
         StartCoroutine(SwitchScene(SceneID.GAME));
     }
 
     void LoadNewGame()
     {
         playerStatus.Copy(playerStatusDefautl);
+        SeveIsGameNew(false);
         playerStatus.SaveBackup();
         Save();
         StartCoroutine(SwitchScene(SceneID.GAME));
@@ -248,6 +252,13 @@ public class GameManager : MonoBehaviour
         Application.Quit();
     }
 
+    [SerializeField] Button continueBTN;
+    void SeveIsGameNew(bool val)
+    {
+        
+        
+    }
+
     void Start()
     {
         onMenu?.Invoke();
@@ -262,10 +273,7 @@ public class GameManager : MonoBehaviour
         onEnterMenu_SB.eventBroadcast -= LoadMenu_SaveBackup;
         onEnterMenu_RS.eventBroadcast -= LoadMenu_Reset;
 
-        if (instance == this)
-        {
-            instance = null;
-        }
+        
     }
 
     void Update()
