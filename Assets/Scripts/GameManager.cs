@@ -29,6 +29,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject pauseCanvas;
     bool isPaused = false;
     [SerializeField] SceneID currentScene = SceneID.MENU;
+
+    [SerializeField] UnityEvent onMenu;
+
+    [SerializeField] UnityEvent onGame;
     void Awake()
     {
         if (instance == null)
@@ -73,6 +77,7 @@ public class GameManager : MonoBehaviour
         playerStatus.SaveBackup();
 
         SetCustomCursor();
+        onMenu?.Invoke();
     }
 
     public enum SceneID
@@ -117,6 +122,22 @@ public class GameManager : MonoBehaviour
         }
 
         yield return new WaitForSeconds(1);
+
+        switch (sceneID)
+        {
+            case SceneID.MENU:
+                onMenu?.Invoke();
+                break;
+            case SceneID.GAME:
+                onGame?.Invoke();
+                break;
+            case SceneID.NIGHT:
+                sceneName = "Nigh";
+                break;
+            default:
+                break;
+
+        }
         onGateOpen?.Invoke();
 
         yield return AnimateCurtain(false);

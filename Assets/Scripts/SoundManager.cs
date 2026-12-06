@@ -12,12 +12,17 @@ public class SoundManager : MonoBehaviour
 
     private bool isPrimary;
 
+    
+    [SerializeField] private SoundBroadcastSO playMusicEvent;
     private void Awake()
     {
         isPrimary = true;
 
         if (playSFXEvent != null)
             playSFXEvent.eventBroadcast += PlaySFX;
+
+        if (playMusicEvent != null)
+            playMusicEvent.eventBroadcast += SwitchMusic;
     }
 
     private void OnDestroy()
@@ -27,6 +32,9 @@ public class SoundManager : MonoBehaviour
 
         if (playSFXEvent != null)
             playSFXEvent.eventBroadcast -= PlaySFX;
+
+        if (playMusicEvent != null)
+            playMusicEvent.eventBroadcast += SwitchMusic;
 
     }
 
@@ -57,6 +65,10 @@ public class SoundManager : MonoBehaviour
         musicSource.Play();
     }
 
+    public void SwitchMusic(Audio cue)
+    {
+        PlayMusic(cue.Clip);
+    }
     public void StopMusic()
     {
         musicSource.Stop();
