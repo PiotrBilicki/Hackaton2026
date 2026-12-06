@@ -29,4 +29,4 @@ MonoBehaviour:
   ducats_Backup: 0
   kingMood_Backup: 50
   peasantMood_Backup: 50
-  _currentDayIndex_Backup: 0
+  _currentDayIndex_Backup: 1
