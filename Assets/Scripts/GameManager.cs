@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] UnityEvent onGateOpen;
 
+
     [SerializeField] private GameObject pauseCanvas;
     bool isPaused = false;
     [SerializeField] SceneID currentScene = SceneID.MENU;
@@ -121,7 +122,12 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
 
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(2);
+
+        
+        onGateOpen?.Invoke();
+
+        yield return AnimateCurtain(false);
 
         switch (sceneID)
         {
@@ -138,10 +144,6 @@ public class GameManager : MonoBehaviour
                 break;
 
         }
-        onGateOpen?.Invoke();
-
-        yield return AnimateCurtain(false);
-
         currentScene = sceneID;
     }
 

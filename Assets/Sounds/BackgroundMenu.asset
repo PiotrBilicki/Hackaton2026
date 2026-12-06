@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BackgroundMenu
   m_EditorClassIdentifier: Assembly-CSharp::Audio
   clip: {fileID: 8300000, guid: c5945c88341a1cb43835145b6ed29496, type: 3}
-  volume: 1
+  volume: 0.7

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Sound1
   m_EditorClassIdentifier: Assembly-CSharp::Audio
   clip: {fileID: 8300000, guid: 5b4bc0bde8e8d2b42bc5dae7f222f6ce, type: 3}
-  volume: 0.292
+  volume: 0.7
