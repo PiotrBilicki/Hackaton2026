@@ -4,10 +4,11 @@ using UnityEngine.UI;
 public class ContinueButton : MonoBehaviour
 {
     [SerializeField] Button continueButton;
+    [SerializeField] GameManager manager;
     private void OnEnable()
     {
         Debug.Log(GameManager.instance);
-        continueButton.interactable = GameManager.instance.ContinueCanLoad();
+        continueButton.interactable = manager.ContinueCanLoad();
     }
 
     private void OnDisable()
