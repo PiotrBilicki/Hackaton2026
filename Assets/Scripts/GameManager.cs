@@ -25,7 +25,6 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] UnityEvent onGateOpen;
 
-
     [SerializeField] private GameObject pauseCanvas;
     bool isPaused = false;
     [SerializeField] SceneID currentScene = SceneID.MENU;
