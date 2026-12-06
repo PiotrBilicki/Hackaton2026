@@ -679,7 +679,34 @@ MonoBehaviour:
       m_Calls: []
   onGameOver:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: ae7c9ed48eb6e2e48a9a3be4d41ca1cb, type: 2}
+        m_TargetAssemblyTypeName: SoundBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 6339b472757dd514883c0687dd68c857, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Audio, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onPenWrite:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: ac63df4441ca61645986a6fa88901a99, type: 2}
+        m_TargetAssemblyTypeName: SoundBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 597d4a95237da9c4fb5d4aa7b4f162cc, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Audio, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   playerStatus: {fileID: 11400000, guid: fe1f9b2da60e8b04bb4df3db582ee6b5, type: 2}
 --- !u!1 &253018922
 GameObject:
