@@ -34,7 +34,7 @@ public class SoundManager : MonoBehaviour
             playSFXEvent.eventBroadcast -= PlaySFX;
 
         if (playMusicEvent != null)
-            playMusicEvent.eventBroadcast += SwitchMusic;
+            playMusicEvent.eventBroadcast -= SwitchMusic;
 
     }
 
@@ -67,6 +67,7 @@ public class SoundManager : MonoBehaviour
 
     public void SwitchMusic(Audio cue)
     {
+        Debug.Log("Dfgdf");
         PlayMusic(cue.Clip);
     }
     public void StopMusic()

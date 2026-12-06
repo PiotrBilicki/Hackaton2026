@@ -77,8 +77,9 @@ public class GameManager : MonoBehaviour
         playerStatus.SaveBackup();
 
         SetCustomCursor();
-        onMenu?.Invoke();
+        
     }
+
 
     public enum SceneID
     {
@@ -248,7 +249,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        
+        onMenu?.Invoke();
     }
 
     void OnDestroy()
@@ -325,4 +326,6 @@ public class GameManager : MonoBehaviour
             CursorMode.Auto
         );
     }
+
+
 }
