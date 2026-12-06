@@ -21,6 +21,8 @@ public class CensorRoomManager : MonoBehaviour
 
     [Header("Elementy UI Komnaty")]
     [Header("Świeca (Etapy wypalania)")]
+
+   
     [SerializeField] private Image candleImage;
     [SerializeField] private List<CandleStage> candleStages = new List<CandleStage>(); // 6 elementów: 0 = pełna, 5 = wypalona
     [SerializeField] private float flameFrameRate = 8f; // Klatki na sekundę dla płomienia
@@ -107,6 +109,7 @@ public class CensorRoomManager : MonoBehaviour
     public UnityEvent onShiftEnded;
     public UnityEvent onDemoCompleted;
     public UnityEvent<string> onGameOver;
+    [SerializeField] private UnityEvent onPenWrite;
 
     [SerializeField] PlayerStatus playerStatus;
     private void Start()
@@ -182,6 +185,7 @@ public class CensorRoomManager : MonoBehaviour
             token.isRedacted = true;
 
             UpdateInkUI();
+            onPenWrite?.Invoke();
             onInkUsed?.Invoke();
             return true;
         }
