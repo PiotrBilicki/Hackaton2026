@@ -3,16 +3,32 @@ using UnityEngine.UI;
 
 public class ContinueButton : MonoBehaviour
 {
-    [SerializeField] Button continueButton;
-    [SerializeField] GameManager manager;
-    private void OnEnable()
+    [SerializeField] private Button continueButton;
+    [SerializeField] private GameManager manager;
+
+    private void Awake()
     {
-        Debug.Log(GameManager.instance);
-        continueButton.interactable = manager.ContinueCanLoad();
+        if (continueButton == null)
+            continueButton = GetComponent<Button>();
     }
 
-    private void OnDisable()
+    private void Start()
     {
-        
+        RefreshButtonState();
+    }
+
+    private void OnEnable()
+    {
+        RefreshButtonState();
+    }
+
+    private void RefreshButtonState()
+    {
+        if (continueButton == null) return;
+
+        GameManager activeManager = GameManager.instance != null ? GameManager.instance : manager;
+        if (activeManager == null) return;
+
+        continueButton.interactable = activeManager.ContinueCanLoad();
     }
 }
