@@ -37,6 +37,9 @@ public class CensorRoomManager : MonoBehaviour
 
     [Header("Panel Game Over")]
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private Image gameOverBackgroundImage; 
+    [SerializeField] private Sprite kingExecutionBackground; 
+    [SerializeField] private Sprite peasantRevoltBackground;
     [SerializeField] private TextMeshProUGUI gameOverTitleText;
     [SerializeField] private TextMeshProUGUI gameOverDescriptionText;
     [SerializeField] private TextMeshProUGUI gameOverStatsText;
@@ -264,8 +267,9 @@ public class CensorRoomManager : MonoBehaviour
         {
             TriggerGameOver(
                 "WYROK: ZDRADA STANU",
-                "Cierpliwosc Krola dobiegla kolca. Twoj ostatni pergamin przypieczetowal Twoj los - o swicie kat na dziedzincu oddzielil Twoją glowe od reszty ciala.",
-                kingExecutionSprite);
+                "Cierpliwosc Krola dobiegla konca. Twoj ostatni pergamin przypieczetowal Twoj los - o swicie kat na dziedzincu oddzielil Twoją glowe od reszty ciala.",
+                kingExecutionSprite,
+                kingExecutionBackground);
             return true;
         }
 
@@ -274,20 +278,23 @@ public class CensorRoomManager : MonoBehaviour
             TriggerGameOver(
                 "BUNT LUDU: SZTURM NA CYTADELE",
                 "Doprowadzony do ostatecznosci tlum wylamal bramy zamku. Nikt nie sluchal Twoich tlumaczen - dla chlopow byles piorem tyrana. Skonczyles na widlach.",
-                peasantRevoltSprite
-            );
+                peasantRevoltSprite,
+                peasantRevoltBackground);
             return true;
         }
 
         return false;
     }
-    private void TriggerGameOver(string title, string description, Sprite illustration)
+    private void TriggerGameOver(string title, string description, Sprite illustration, Sprite background)
     {
         playerStatus._isShiftActive = false;
 
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
+
+            if (gameOverBackgroundImage != null && background != null)
+                gameOverBackgroundImage.sprite = background;
 
             if (gameOverTitleText != null)
                 gameOverTitleText.text = title;
