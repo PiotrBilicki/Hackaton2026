@@ -113,6 +113,8 @@ public class CensorRoomManager : MonoBehaviour
     public UnityEvent onDemoCompleted;
     public UnityEvent<string> onGameOver;
     [SerializeField] private UnityEvent onPenWrite;
+    [SerializeField] private UnityEvent onUpgradeBought; 
+    [SerializeField] private UnityEvent onOutOfInk;
 
     [SerializeField] PlayerStatus playerStatus;
     private void Start()
@@ -194,6 +196,7 @@ public class CensorRoomManager : MonoBehaviour
         }
 
         Debug.Log("Brak atramentu w kałamarzu!");
+        onOutOfInk?.Invoke();
         return false;
     }
 
@@ -361,6 +364,7 @@ public class CensorRoomManager : MonoBehaviour
         playerStatus.ducats -= inkUpgradeCost;
         playerStatus.maxInk += inkUpgradeAmount;
         UpdateDucatsUI();
+        onUpgradeBought?.Invoke();
     }
 
     public void BuyCandleUpgrade()
@@ -370,6 +374,7 @@ public class CensorRoomManager : MonoBehaviour
         playerStatus.ducats -= candleUpgradeCost;
         playerStatus.maxCandleWax += candleUpgradeSeconds;
         UpdateDucatsUI();
+        onUpgradeBought?.Invoke();
     }
 
     public void BuyKingFlattery()
@@ -380,6 +385,7 @@ public class CensorRoomManager : MonoBehaviour
         playerStatus.kingMood = Mathf.Clamp(playerStatus.kingMood + kingFlatteryMoodBoost, 0, 100);
         UpdateDucatsUI();
         UpdateStatusUI();
+        onUpgradeBought?.Invoke();
     }
 
     public void BuyPeasantTribute()
@@ -390,6 +396,7 @@ public class CensorRoomManager : MonoBehaviour
         playerStatus.peasantMood = Mathf.Clamp(playerStatus.peasantMood + peasantTributeMoodBoost, 0, 100);
         UpdateDucatsUI();
         UpdateStatusUI();
+        onUpgradeBought?.Invoke();
     }
 
     // Podepnij pod przycisk "Rozpocznij kolejny dzień" w ShopPanel

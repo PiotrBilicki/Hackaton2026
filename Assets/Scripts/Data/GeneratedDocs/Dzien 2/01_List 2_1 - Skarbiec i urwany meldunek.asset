@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: 01_List 2_1 - Skarbiec i urwany meldunek
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: List 2.1 - Skarbiec i urwany meldunek
+  tokens:
+  - text: 'Do skarbu wplynelo '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: dwiescie sztuk zlota z mlyna
+    isEditable: 1
+    tags: 2
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 14
+    peasantImpact: 0
+    bribeReward: 0
+  - text: '. Obawiam sie jednak, ze '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: Krol roztrwoni wszystko na wino. Koniec raportu, skarbnik.
+    isEditable: 1
+    tags: 3
+    inkCost: 1
+    egoAngryPenalty: 18
+    infoMissingPenalty: 8
+    peasantImpact: 0
+    bribeReward: 0

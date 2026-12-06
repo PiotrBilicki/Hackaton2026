@@ -648,14 +648,40 @@ MonoBehaviour:
   kingMoodSlider: {fileID: 2018112559}
   peasantMoodSlider: {fileID: 788774316}
   days:
-  - dayName: Day 1
+  - dayName: Dzien 1
     documents:
-    - {fileID: 11400000, guid: d83faeb17e7f67640b2914786367f9c4, type: 2}
-    - {fileID: 11400000, guid: 822740499515e8045b11c669989355ea, type: 2}
-  - dayName: Day 2
+    - {fileID: 11400000, guid: 693c75e5c548c034eb0ba76626f077b5, type: 2}
+    - {fileID: 11400000, guid: 2788e3b371ad75b4faaba50c51b36c3c, type: 2}
+    - {fileID: 11400000, guid: 33dc2428bb52d304bafad27633693149, type: 2}
+    - {fileID: 11400000, guid: 5ab81f20800258d429084f3bd13431f1, type: 2}
+  - dayName: Dzien 2
     documents:
-    - {fileID: 11400000, guid: e68c884abe3980c49bc38c6de1c3ad24, type: 2}
-    - {fileID: 11400000, guid: 57d737bbeeac38847bc782221e981028, type: 2}
+    - {fileID: 11400000, guid: 64a0e60b1697867488c17d6d0c3bf6fd, type: 2}
+    - {fileID: 11400000, guid: fae346ce7dc1013428ae696849025a38, type: 2}
+    - {fileID: 11400000, guid: f7beeea9ef0a5cd438da8f4ae25e37fa, type: 2}
+    - {fileID: 11400000, guid: c6d729749dc39734992859fe8d613401, type: 2}
+  - dayName: Dzien 3
+    documents:
+    - {fileID: 11400000, guid: e5f06f250d9cd8844a793c25e96ce34b, type: 2}
+    - {fileID: 11400000, guid: a4d0c3987d239664ba5589f1b8c28d83, type: 2}
+    - {fileID: 11400000, guid: b7edfd9e3e275064c8967460a5c13520, type: 2}
+    - {fileID: 11400000, guid: 7c985f624150f934c8b47edc84abd0d7, type: 2}
+    - {fileID: 11400000, guid: 17e88f323bc864441bf6415889437b94, type: 2}
+  - dayName: Dzien 4
+    documents:
+    - {fileID: 11400000, guid: b59cd7c83d30fb8418ab1c1aaec8d388, type: 2}
+    - {fileID: 11400000, guid: df8500d6b6a072941938bd1c1ab64763, type: 2}
+    - {fileID: 11400000, guid: 078e91991f70ceb47bdaa65d88a6b556, type: 2}
+    - {fileID: 11400000, guid: 94816d9f90e155849af889a7be9aede1, type: 2}
+    - {fileID: 11400000, guid: 9d02653269879af458f85e1ced033b1a, type: 2}
+  - dayName: Dzien 5
+    documents:
+    - {fileID: 11400000, guid: b71855eddad44084993333d59ebe307e, type: 2}
+    - {fileID: 11400000, guid: 533cbc9cdad954341aacca91a216f2ea, type: 2}
+    - {fileID: 11400000, guid: 62f189a999399904db1dbfdef032700c, type: 2}
+    - {fileID: 11400000, guid: 76503a58e38d22d41b4556e1baf2b0e4, type: 2}
+    - {fileID: 11400000, guid: d5888b336c0ccd348b8285c3279986d7, type: 2}
+    - {fileID: 11400000, guid: 6bd50e8adb1fe994aa2ab62a12db519c, type: 2}
   shopPanel: {fileID: 787924960}
   daySummaryText: {fileID: 615250972}
   demoVictoryPanel: {fileID: 1062538371}
@@ -682,10 +708,64 @@ MonoBehaviour:
       m_Calls: []
   onGameOver:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: ae7c9ed48eb6e2e48a9a3be4d41ca1cb, type: 2}
+        m_TargetAssemblyTypeName: SoundBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 6339b472757dd514883c0687dd68c857, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Audio, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onPenWrite:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: ac63df4441ca61645986a6fa88901a99, type: 2}
+        m_TargetAssemblyTypeName: SoundBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 597d4a95237da9c4fb5d4aa7b4f162cc, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Audio, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onUpgradeBought:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: ac63df4441ca61645986a6fa88901a99, type: 2}
+        m_TargetAssemblyTypeName: SoundBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: d4546615b25d2f241ae5474a054458e5, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Audio, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onOutOfInk:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: ac63df4441ca61645986a6fa88901a99, type: 2}
+        m_TargetAssemblyTypeName: SoundBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 5f90fe2f271baa04791a0c15b865d4d5, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Audio, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   playerStatus: {fileID: 11400000, guid: fe1f9b2da60e8b04bb4df3db582ee6b5, type: 2}
 --- !u!1 &253018922
 GameObject:

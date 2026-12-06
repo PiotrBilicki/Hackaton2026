@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: 01_List 4_1 - Droga lapowka od barona
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: List 4.1 - Droga lapowka od barona
+  tokens:
+  - text: 'Panie, baron von Kruk nie stawil sie na zjazd rycerstwa. (Skrybo, '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: baron wzial 50 dukatow na budowe mostu i kupil sobie konie
+    isEditable: 1
+    tags: 2
+    inkCost: 2
+    egoAngryPenalty: 0
+    infoMissingPenalty: 17
+    peasantImpact: 0
+    bribeReward: 5
+  - text: ' - zamaz to, a masz 5 dukatow). Ponadto jego sludzy mowia, ze '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: Krol boi sie wlasnego cienia
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 16
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
