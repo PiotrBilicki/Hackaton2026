@@ -2451,7 +2451,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 770020760}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 8aa15b4d1f3868b41806f8130f9ac3d1, type: 2}
+        m_TargetAssemblyTypeName: VoidBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &770020760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4428,7 +4440,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1328135811}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: be13c1768fb986649a4b86b0e554c61e, type: 2}
+        m_TargetAssemblyTypeName: VoidBroadcastSO, Assembly-CSharp
+        m_MethodName: broadcastEvent
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1328135811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6566,6 +6590,34 @@ PrefabInstance:
     - target: {fileID: 1617722952963913378, guid: 4f739886330f84d41ad752670072d178, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 11400000, guid: 8aa15b4d1f3868b41806f8130f9ac3d1, type: 2}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: broadcastEvent
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VoidBroadcastSO, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4500370307368175785, guid: 4f739886330f84d41ad752670072d178, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8733189725971192737, guid: 4f739886330f84d41ad752670072d178, type: 3}
       propertyPath: m_Name
