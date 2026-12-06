@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: 03_List 3_3 - Urwana lapowka rzeznika
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: List 3.3 - Urwana lapowka rzeznika
+  tokens:
+  - text: 'Wasza Mosc, '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ceny chleba wzrosly dwukrotnie
+    isEditable: 1
+    tags: 2
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 12
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ' od ostatniego targu. Ponadto '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: rzeznik dolewa wody do mleka i oszukuje chlopow - 4 dukaty za cisze, rzeznik.
+    isEditable: 1
+    tags: 6
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 10
+    peasantImpact: -10
+    bribeReward: 4

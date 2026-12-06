@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: 04_List 2_4 - Prosba o laske
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: List 2.4 - Prosba o laske
+  tokens:
+  - text: 'Blagamy, Panie! '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: Wyslij nam choc dwa wozy zboza na zime
+    isEditable: 1
+    tags: 4
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: -14
+    bribeReward: 0
+  - text: ', bo dzieci placza z glodu. Stary mlynarz mowi, ze '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: Krol ma serce z kamienia i uszy z drewna
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 16
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: ', ale my wierzymy w laske.'
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0

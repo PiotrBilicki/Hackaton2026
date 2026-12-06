@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0cd470ce5389a348b1c5eae469341d9, type: 3}
+  m_Name: 05_List 4_5 - Ulotki pod murem
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentData
+  documentTitle: List 4.5 - Ulotki pod murem
+  tokens:
+  - text: 'Raport straznika: '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: pod murem ktos rozrzucil ulotki o krolewskich dlugach
+    isEditable: 1
+    tags: 2
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 14
+    peasantImpact: 0
+    bribeReward: 0
+  - text: '. Jedna z nich nazywa wladce '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: koronowanym blaznem na slomianym tronie
+    isEditable: 1
+    tags: 1
+    inkCost: 1
+    egoAngryPenalty: 18
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: '. Wiemy, ze '
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
+  - text: drukowal je syn kowala ze starej dzielnicy
+    isEditable: 1
+    tags: 6
+    inkCost: 1
+    egoAngryPenalty: 0
+    infoMissingPenalty: 12
+    peasantImpact: 15
+    bribeReward: 0
+  - text: .
+    isEditable: 0
+    tags: 0
+    inkCost: 0
+    egoAngryPenalty: 0
+    infoMissingPenalty: 0
+    peasantImpact: 0
+    bribeReward: 0
