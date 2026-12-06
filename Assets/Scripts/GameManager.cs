@@ -19,7 +19,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] VoidBroadcastSO onEnterMenu_SB;
     [SerializeField] VoidBroadcastSO onEnterMenu_RS;
     [SerializeField] VoidBroadcastSO onGameClose_Save;
-    
+    // 1. Dodaj to pole pod pozostałymi zmiennymi od kurtyny (ok. linia 22):
+    [SerializeField] private ParticleSystem dustParticles; // <-- DODAJ TĘ LINIJKĘ
+
 
     [SerializeField] private float curtainDuration = 0.5f;
 
@@ -59,7 +61,7 @@ public class GameManager : MonoBehaviour
         onGameClose_Save.eventBroadcast += SaveAClose;
 
 
-        // �adowanie danych
+        // �adowanie danych
         float MaxCV = PlayerPrefs.GetFloat("MaxCV", playerStatusDefautl.maxCandleWax);
         int MaxIK = PlayerPrefs.GetInt("MaxIK", playerStatusDefautl.maxInk);
         int Ducats = PlayerPrefs.GetInt("Ducats", playerStatusDefautl.ducats);
@@ -76,6 +78,11 @@ public class GameManager : MonoBehaviour
         playerStatus.SaveBackup();
 
         SetCustomCursor();
+        if (dustParticles != null)
+        {
+            dustParticles.Simulate(0.1f, true, true);
+            dustParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
         
     }
 
@@ -119,6 +126,10 @@ public class GameManager : MonoBehaviour
         while (!operation.isDone)
         {
             yield return null;
+        }
+        if (twiningCanvas != null) // tu nowe 
+        {
+            twiningCanvas.worldCamera = Camera.main;
         }
 
         yield return new WaitForSeconds(1);
@@ -182,6 +193,12 @@ public class GameManager : MonoBehaviour
 
         twiningImage.anchoredPosition = target;
 
+        // 2. DODAJ TEN BLOK: odpala kurz tylko wtedy, gdy kurtyna opadła (show == true)
+        if (show && dustParticles != null)
+        {
+            dustParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            dustParticles.Play();
+        }
     }
 
     void LoadMenu()
