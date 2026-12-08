@@ -54,9 +54,16 @@
 *.reason filter=lfs diff=lfs merge=lfs -text
 *.lxo filter=lfs diff=lfs merge=lfs -text
 
+# Wykluczenie shaderów ze statystyk GitHub Linguist
 *.shader linguist-detectable=false
+*.SHADER linguist-detectable=false
 *.cginc linguist-detectable=false
+*.CGINC linguist-detectable=false
 *.hlsl linguist-detectable=false
+*.HLSL linguist-detectable=false
 *.compute linguist-detectable=false
+*.COMPUTE linguist-detectable=false
 *.shadergraph linguist-detectable=false
+*.shadersubgraph linguist-detectable=false
+*.raytrace linguist-detectable=false
 
